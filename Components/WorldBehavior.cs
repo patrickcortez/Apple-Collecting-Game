@@ -14,19 +14,45 @@ public partial class WorldBehavior : Node2D
 
 	private Vector2I LastKnownCell;
 
+	private bool PickedUp;
+
+	[Export]
+	private Shell debug;
+
+	private void AppleEvent()
+	{
+		PickedUp = true;
+	}
+
 	public override void _Ready()
 	{
 		Map = GetNode<TileMapLayer>("Indicator");
 		player = GetTree().GetFirstNodeInGroup("Player");
+
+
+		if(player is Node2D play)
+		{
+			if(play.GetChild<CharacterBody2D>(0) is Player actual)
+			{
+				actual.PickedUpApple += AppleEvent;
+			}
+		}
+
+		PickedUp = false;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
 
-		//GD.Print("Player name: ",player.Name);
+		//	GD.Print("Player name: ",player.Name);
 
-		if (Input.IsMouseButtonPressed(MouseButton.Left))
+		if (PickedUp)
+		{
+			PickedUp = !PickedUp;
+		}
+
+		if (Input.IsMouseButtonPressed(MouseButton.Left) && !PickedUp)
 		{
 			Map.EraseCell(LastKnownMousePosition);
 			LastKnownMousePosition = Map.LocalToMap(Map.ToLocal(GetGlobalMousePosition()));
@@ -39,17 +65,21 @@ public partial class WorldBehavior : Node2D
 		{
 			if(play.GetChild<CharacterBody2D>(0) is Player actual)
 			{
-				GD.Print("Player found!");
-				Vector2I PlayerPosition = Map.LocalToMap(Map.ToLocal(actual.GlobalPosition));
+                debug.Write("Player Found!");
+                Vector2I PlayerPosition = Map.LocalToMap(Map.ToLocal(actual.GlobalPosition));
 				float Distance = PlayerPosition.DistanceTo(LastKnownMousePosition);
 				GD.Print("With a position of ", PlayerPosition," and a distance of: ",Distance, " and a target of ",LastKnownMousePosition);
+                debug.Write("Player Position: {0}", PlayerPosition);
 
-				if (PlayerPosition==LastKnownMousePosition)
+
+                if (PlayerPosition==LastKnownMousePosition)
 				{	
 					Map.EraseCell(LastKnownMousePosition);
 				}
 			}
 		}
+
+
 
 	}
 }

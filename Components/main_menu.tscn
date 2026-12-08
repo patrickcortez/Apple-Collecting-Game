@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://bik26624ff3rv"]
+
+[ext_resource type="Script" uid="uid://c3hxoi3tbadqk" path="res://Scripts/MainMenu.cs" id="1_oqq2q"]
+[ext_resource type="PackedScene" uid="uid://6re6wrrsbepm" path="res://Components/game.tscn" id="2_7whrg"]
+[ext_resource type="FontFile" uid="uid://bw2ni15v6b7md" path="res://Assets/Font/SHPinscher-Regular.otf" id="2_eqavh"]
+[ext_resource type="Texture2D" uid="uid://3kype8e64ml4" path="res://Assets/BackGround.png" id="3_1xe03"]
+[ext_resource type="Theme" uid="uid://lgbn2kxj30su" path="res://Assets/Themes/ButtonTheme.tres" id="3_7whrg"]
+[ext_resource type="AudioStream" uid="uid://cj0864vy3wgw2" path="res://Assets/Music/SillyMusic.mp3" id="6_arh7y"]
+[ext_resource type="PackedScene" uid="uid://bbhiep871d8mi" path="res://Components/shell.tscn" id="6_vaxvi"]
+[ext_resource type="PackedScene" uid="uid://cgcy6ewue8411" path="res://Components/help_menu.tscn" id="7_vaxvi"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ojnr2"]
+font = ExtResource("2_eqavh")
+font_size = 65
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_emoma"]
+font = ExtResource("2_eqavh")
+font_size = 52
+
+[sub_resource type="LabelSettings" id="LabelSettings_6rpyw"]
+font = ExtResource("2_eqavh")
+font_size = 28
+
+[node name="MainMenu" type="Control" unique_id=780117459 node_paths=PackedStringArray("help")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oqq2q")
+help = NodePath("CanvasLayer/HelpMenu")
+mainGame = ExtResource("2_7whrg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1018183546]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1761538687]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.998
+offset_right = -1.0
+offset_bottom = 0.29595947
+accessibility_region = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/PanelContainer" unique_id=1515025851]
+layout_mode = 2
+texture = ExtResource("3_1xe03")
+
+[node name="Title" type="Label" parent="CanvasLayer" unique_id=1873376588]
+anchors_preset = -1
+anchor_left = 0.321
+anchor_top = 0.028
+anchor_right = 0.642
+anchor_bottom = 0.193
+offset_left = 0.2079773
+offset_top = 10.855999
+offset_right = 0.4159546
+offset_bottom = -0.06400299
+text = "Apple Collection"
+label_settings = SubResource("LabelSettings_ojnr2")
+
+[node name="DevName" type="Label" parent="CanvasLayer" unique_id=503299856]
+anchors_preset = -1
+anchor_left = 0.34300002
+anchor_top = 0.16700001
+anchor_right = 0.619
+anchor_bottom = 0.289
+offset_left = -0.13601685
+offset_top = -0.21600342
+offset_right = -0.088012695
+offset_bottom = -0.27200317
+text = "By Tezzz"
+label_settings = SubResource("LabelSettings_emoma")
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="CanvasLayer" unique_id=510664252]
+anchors_preset = -1
+anchor_left = 0.425
+anchor_top = 0.37800002
+anchor_right = 0.54
+anchor_bottom = 0.47200003
+offset_left = -0.6000061
+offset_top = 9.0559845
+offset_right = -1.0800171
+offset_bottom = 9.143982
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_7whrg")
+text = "Start"
+
+[node name="HelpButton" type="Button" parent="CanvasLayer" unique_id=466439650]
+anchors_preset = -1
+anchor_left = 0.42400002
+anchor_top = 0.51900005
+anchor_right = 0.54
+anchor_bottom = 0.614
+offset_left = 0.55197144
+offset_top = -0.31204224
+offset_right = -0.08001709
+offset_bottom = 0.12799072
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_7whrg")
+text = "Help
+"
+
+[node name="ExitButton" type="Button" parent="CanvasLayer" unique_id=1941222300]
+anchors_preset = -1
+anchor_left = 0.42400002
+anchor_top = 0.657
+anchor_right = 0.54
+anchor_bottom = 0.753
+offset_left = 0.55197144
+offset_top = 0.26400757
+offset_right = -0.08001709
+offset_bottom = 0.055999756
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_7whrg")
+text = "Exit
+"
+
+[node name="Version" type="Label" parent="CanvasLayer" unique_id=1745331273]
+anchors_preset = -1
+anchor_left = 0.321
+anchor_top = 0.79300004
+anchor_right = 0.634
+anchor_bottom = 0.94100004
+offset_left = -2.7920227
+offset_top = 2.1359863
+offset_right = 6.632019
+offset_bottom = 2.2319946
+text = "Version 0.0.0.1"
+label_settings = SubResource("LabelSettings_6rpyw")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Shell" parent="CanvasLayer" unique_id=795812520 instance=ExtResource("6_vaxvi")]
+visible = false
+anchors_preset = -1
+anchor_left = 0.45700002
+anchor_top = 0.5
+offset_left = -0.46398926
+offset_top = -4.0
+
+[node name="HelpMenu" parent="CanvasLayer" unique_id=1488210404 instance=ExtResource("7_vaxvi")]
+visible = false
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=59866981]
+stream = ExtResource("6_arh7y")
+pitch_scale = 1.32
+autoplay = true
+parameters/looping = true

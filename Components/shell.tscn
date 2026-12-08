@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bbhiep871d8mi"]
+
+[ext_resource type="Script" uid="uid://bcom7ef5ascod" path="res://Scripts/Shell.cs" id="1_lvmwf"]
+[ext_resource type="Theme" uid="uid://t3nhagy0eu5u" path="res://Assets/Themes/OutputTheme.tres" id="2_rvvrt"]
+[ext_resource type="Theme" uid="uid://cwnofe5m5t02k" path="res://Assets/Themes/InputTheme.tres" id="3_hid5s"]
+
+[node name="Shell" type="Control" unique_id=795812520]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lvmwf")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1046228751]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1892944387]
+anchors_preset = -1
+anchor_top = 0.18400002
+anchor_right = 1.0
+anchor_bottom = 0.998
+offset_left = 530.0
+offset_top = 291.768
+offset_right = 1.0
+offset_bottom = 0.29595947
+
+[node name="Output" type="RichTextLabel" parent="CanvasLayer/PanelContainer" unique_id=1827369639]
+layout_mode = 2
+theme = ExtResource("2_rvvrt")
+scroll_following = true
+scroll_following_visible_characters = true
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer" unique_id=733356086]
+offset_left = 530.0
+offset_top = 318.0
+offset_right = 1152.0
+offset_bottom = 409.0
+
+[node name="Input" type="LineEdit" parent="CanvasLayer/PanelContainer2" unique_id=1153900803]
+layout_mode = 2
+theme = ExtResource("3_hid5s")
+placeholder_text = "Enter Command"

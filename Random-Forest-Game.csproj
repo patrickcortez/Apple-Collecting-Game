@@ -5,4 +5,7 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <RootNamespace>RandomForestGame</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="Assets\Themes\" />
+  </ItemGroup>
 </Project>

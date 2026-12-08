@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dk5gdj4iyokor"]
+
+[ext_resource type="Texture2D" uid="uid://c10sui0ci5tqt" path="res://Assets/Gnome1-Left.png" id="1_savlf"]
+[ext_resource type="Script" uid="uid://ciwl22y4ra11p" path="res://GnomeBehavior.cs" id="1_wyrx8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ojnr2"]
+size = Vector2(20, 22)
+
+[node name="Node2D" type="Node2D" unique_id=999385928]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1493206236]
+script = ExtResource("1_wyrx8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1333767295]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_ojnr2")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=703818994]
+texture = ExtResource("1_savlf")

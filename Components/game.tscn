@@ -7,6 +7,9 @@
 [ext_resource type="AudioStream" uid="uid://ufj8suqlqlbj" path="res://Assets/Music/bg-music.mp3" id="5_uyuk0"]
 [ext_resource type="Script" uid="uid://dxlbfqaftfwko" path="res://Scripts/Components/StopWatch.cs" id="6_255bv"]
 [ext_resource type="FontFile" uid="uid://bw2ni15v6b7md" path="res://Assets/Font/SHPinscher-Regular.otf" id="7_f0dha"]
+[ext_resource type="PackedScene" uid="uid://dk5gdj4iyokor" path="res://Gnome.tscn" id="8_lyfpq"]
+[ext_resource type="PackedScene" uid="uid://bbhiep871d8mi" path="res://Components/shell.tscn" id="9_uqq66"]
+[ext_resource type="Script" uid="uid://cktld8i3t21g6" path="res://Scripts/PauseController.cs" id="10_nmt1a"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ojnr2"]
 font = ExtResource("7_f0dha")
@@ -16,7 +19,8 @@ font_color = Color(0, 0, 0, 1)
 [node name="Game" type="Node2D" unique_id=417208317]
 script = ExtResource("1_d8g6k")
 
-[node name="World" parent="." unique_id=1192744396 instance=ExtResource("1_8lesu")]
+[node name="World" parent="." unique_id=1192744396 node_paths=PackedStringArray("debug") instance=ExtResource("1_8lesu")]
+debug = NodePath("../Shell")
 
 [node name="Player" parent="World" unique_id=74380540 groups=["Player"] instance=ExtResource("2_mpd4l")]
 z_index = 1
@@ -69,3 +73,14 @@ position = Vector2(-173, 162)
 
 [node name="Apple8" parent="." unique_id=1429439398 instance=ExtResource("3_mpd4l")]
 position = Vector2(-203, 133)
+
+[node name="Gnome" parent="." unique_id=999385928 instance=ExtResource("8_lyfpq")]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(-2, 105)
+
+[node name="Shell" parent="." unique_id=795812520 instance=ExtResource("9_uqq66")]
+
+[node name="PauseController" type="Node" parent="." unique_id=1563470035]
+script = ExtResource("10_nmt1a")
+metadata/_custom_type_script = "uid://cktld8i3t21g6"

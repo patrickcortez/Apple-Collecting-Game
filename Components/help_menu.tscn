@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cgcy6ewue8411"]
+
+[ext_resource type="Script" uid="uid://bkij0h1lq08ro" path="res://Components/HelpMenu.cs" id="1_crous"]
+[ext_resource type="Theme" uid="uid://dfk4lmdjgyd8c" path="res://Assets/Themes/HelpTheme.tres" id="2_h2cs7"]
+
+[node name="HelpMenu" type="Control" unique_id=1488210404]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 33.0
+offset_top = 12.0
+offset_right = 33.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_crous")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1190624799]
+layout_mode = 0
+offset_left = 299.0
+offset_top = 48.0
+offset_right = 809.0
+offset_bottom = 575.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer" unique_id=1676120048]
+layout_mode = 2
+theme = ExtResource("2_h2cs7")
+text = "Basic Guide:
+
+Goal:
+Beat Collect apples
+
+Controls:
+- Left Click: Move Everywhere & Collect Apples
+- Space: Pause the game
+- Shift + ` : Open Debug Console"

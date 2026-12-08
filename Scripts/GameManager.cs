@@ -24,6 +24,7 @@ public partial class GameManager : Node2D
 		Music.Play();
 	}
 
+
 	public override void _Ready()
 	{
 		Apples = GetTree().GetNodesInGroup("Apples").Count;
@@ -31,7 +32,8 @@ public partial class GameManager : Node2D
 		stopwatch = GetNode<StopWatch>("StopWatch");
 		stoplabel = GetNode<Label>("CanvasLayer/lbl_clock");
 
-		if(Apples is 0)
+
+        if (Apples is 0)
 		{
 			GD.PrintErr("Apples is Empty!");
 		}
@@ -57,6 +59,7 @@ public partial class GameManager : Node2D
 				GD.PrintErr(ex);
 			}
 		};
+		
 
 	}
 
