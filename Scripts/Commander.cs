@@ -7,10 +7,11 @@ using System.Threading.Tasks;
 
 namespace RandomForestGame.Scripts
 {
-    internal class Commander(RichTextLabel OutputField)
+    internal class Commander(RichTextLabel OutputField,Node2D GameMaster)
     {
 
         private RichTextLabel OutField = OutputField;
+        private GameManager? game = (GameMaster is GameManager manage) ? manage : null;
 
         public void Print(string text,params object[] items)
         {
@@ -52,8 +53,14 @@ namespace RandomForestGame.Scripts
                     break;
                 case "Help":
                 case "help":
-                    string help = "echo - prints text";
+                    string help = "echo - prints text\nscore <n> - add n amount to score";
                     Print(help);
+                    break;
+
+
+                case "Score":
+                case "score":
+                    game.PScore += (int.TryParse(parts[1],out int res))? res:0;
                     break;
 
                 default:

@@ -13,6 +13,8 @@ namespace RandomForestGame.Scripts
     {
         [Signal]
         public delegate void PausedEventHandler();
+        [Export]
+        public Control PauseUI { get; set; }
 
         public override void _UnhandledInput(InputEvent @event)
         {
@@ -30,6 +32,7 @@ namespace RandomForestGame.Scripts
 
         public void SetPause(bool shouldpause)
         {
+            PauseUI.Visible = !PauseUI.Visible;
             GetTree().Paused = shouldpause;
             EmitSignal(SignalName.Paused);
         }
@@ -38,6 +41,7 @@ namespace RandomForestGame.Scripts
         {
 
             ProcessMode = ProcessModeEnum.Always;
+            PauseUI.Visible = false;
 
         }
 

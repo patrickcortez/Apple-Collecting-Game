@@ -13,6 +13,8 @@ public partial class Shell : Control
 	Commander command;
 	[Export]
 	PauseController pause;
+	[Export]
+	Node2D Gamemaster;
 	public override void _Ready()
 	{
 		OutputContainer = GetNode<PanelContainer>("CanvasLayer/PanelContainer");
@@ -23,7 +25,7 @@ public partial class Shell : Control
 
 		InputField = GetNode<LineEdit>("CanvasLayer/PanelContainer2/Input");
 		OutputField = GetNode<RichTextLabel>("CanvasLayer/PanelContainer/Output");
-		command = new(OutputField);
+		command = new(OutputField,Gamemaster);
 
 		InputField.TextSubmitted += (text) =>
 		{

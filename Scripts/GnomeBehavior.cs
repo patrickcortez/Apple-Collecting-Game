@@ -4,7 +4,7 @@ using System;
 public partial class GnomeBehavior : CharacterBody2D
 {
 	[Export]
-	public float Speed = 300.0f;
+	public float Speed { get; set; } = 300.0f;
 
     public override void _Ready()
     {
@@ -15,7 +15,7 @@ public partial class GnomeBehavior : CharacterBody2D
 	{
 		Vector2 PlayerPosition = GlobalPosition;
 
-		int offset = 1;
+		int offset = 4;
 
 		Vector2 TargetPosition = new(PlayerPosition.X + (offset), PlayerPosition.Y);
 

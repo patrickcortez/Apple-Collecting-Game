@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dx5msyaorjg7i" path="res://Components/World.tscn" id="1_8lesu"]
 [ext_resource type="Script" uid="uid://cc2sp2qrbigq6" path="res://Scripts/GameManager.cs" id="1_d8g6k"]
+[ext_resource type="PackedScene" uid="uid://vfwkk3egafdk" path="res://Components/victory_screen.tscn" id="2_66mre"]
 [ext_resource type="PackedScene" uid="uid://bt6l4n047o5ow" path="res://Components/player.tscn" id="2_mpd4l"]
 [ext_resource type="PackedScene" uid="uid://yiautytko5ch" path="res://Components/apple.tscn" id="3_mpd4l"]
 [ext_resource type="AudioStream" uid="uid://ufj8suqlqlbj" path="res://Assets/Music/bg-music.mp3" id="5_uyuk0"]
@@ -10,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dk5gdj4iyokor" path="res://Gnome.tscn" id="8_lyfpq"]
 [ext_resource type="PackedScene" uid="uid://bbhiep871d8mi" path="res://Components/shell.tscn" id="9_uqq66"]
 [ext_resource type="Script" uid="uid://cktld8i3t21g6" path="res://Scripts/PauseController.cs" id="10_nmt1a"]
+[ext_resource type="PackedScene" uid="uid://b0lvspcxyfrsk" path="res://Components/pause_ui.tscn" id="11_8dhrd"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ojnr2"]
 font = ExtResource("7_f0dha")
@@ -18,6 +20,7 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="Game" type="Node2D" unique_id=417208317]
 script = ExtResource("1_d8g6k")
+VictoryScreen = ExtResource("2_66mre")
 
 [node name="World" parent="." unique_id=1192744396 node_paths=PackedStringArray("debug") instance=ExtResource("1_8lesu")]
 debug = NodePath("../Shell")
@@ -51,6 +54,7 @@ position = Vector2(-183, 84)
 position = Vector2(23, 178)
 
 [node name="Apple6" parent="." unique_id=1457989093 instance=ExtResource("3_mpd4l")]
+visible = false
 position = Vector2(329, 172)
 
 [node name="StopWatch" type="Node" parent="." unique_id=223109254 groups=["clocks"]]
@@ -68,6 +72,18 @@ offset_bottom = 29.0
 text = "Time"
 label_settings = SubResource("LabelSettings_ojnr2")
 
+[node name="PauseUI" parent="CanvasLayer" unique_id=572055889 instance=ExtResource("11_8dhrd")]
+z_index = 5
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 88.0
+offset_top = 55.0
+offset_right = 88.0
+offset_bottom = 55.0
+grow_horizontal = 1
+grow_vertical = 1
+
 [node name="Apple7" parent="." unique_id=1158525595 instance=ExtResource("3_mpd4l")]
 position = Vector2(-173, 162)
 
@@ -79,8 +95,11 @@ z_index = 1
 y_sort_enabled = true
 position = Vector2(-2, 105)
 
-[node name="Shell" parent="." unique_id=795812520 instance=ExtResource("9_uqq66")]
+[node name="Shell" parent="." unique_id=795812520 node_paths=PackedStringArray("pause", "Gamemaster") instance=ExtResource("9_uqq66")]
+pause = NodePath("../PauseController")
+Gamemaster = NodePath("..")
 
-[node name="PauseController" type="Node" parent="." unique_id=1563470035]
+[node name="PauseController" type="Node" parent="." unique_id=1563470035 node_paths=PackedStringArray("PauseUI")]
 script = ExtResource("10_nmt1a")
+PauseUI = NodePath("../CanvasLayer/PauseUI")
 metadata/_custom_type_script = "uid://cktld8i3t21g6"

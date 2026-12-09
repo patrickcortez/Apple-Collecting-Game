@@ -7,8 +7,9 @@ using System.Text.RegularExpressions;
 public partial class GameManager : Node2D
 {
 	// Called when the node enters the scene tree for the first time.
+	private int Apples;
 	[Export]
-	public int Apples;
+	public PackedScene VictoryScreen;
 	private Node2D PossiblePlayer;
 	private AudioStreamPlayer Music;
 
@@ -16,6 +17,7 @@ public partial class GameManager : Node2D
 
 	private StopWatch stopwatch;
 	private Label stoplabel;
+	public int PScore { get; set; }
 
 	public void PlayBG()
 	{
@@ -31,6 +33,7 @@ public partial class GameManager : Node2D
 		Music = GetNode<AudioStreamPlayer>("SFXPlayer");
 		stopwatch = GetNode<StopWatch>("StopWatch");
 		stoplabel = GetNode<Label>("CanvasLayer/lbl_clock");
+		PScore = 0;
 
 
         if (Apples is 0)
@@ -51,6 +54,7 @@ public partial class GameManager : Node2D
 		{
 			try
 			{
+				PScore++;
 				GD.Print($"{player.DisplayedName} picked up an Apple!");
 				Music.Stream = GD.Load<AudioStream>("res://Assets/Music/pickup.mp3");
 				Music.Play();
@@ -66,6 +70,11 @@ public partial class GameManager : Node2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+
+		if(PScore == 1)
+		{
+			GetTree().ChangeSceneToPacked(VictoryScreen);
+		}
 
 	}
 }

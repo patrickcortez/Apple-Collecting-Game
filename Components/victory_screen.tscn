@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://vfwkk3egafdk"]
+
+[ext_resource type="Script" uid="uid://buotvx544ku2j" path="res://Components/VictoryScreen.cs" id="1_hsnlb"]
+[ext_resource type="FontFile" uid="uid://bw2ni15v6b7md" path="res://Assets/Font/SHPinscher-Regular.otf" id="1_ncuy2"]
+[ext_resource type="Texture2D" uid="uid://br87lg5i144jy" path="res://Assets/Finish.png" id="2_g0ohe"]
+[ext_resource type="Theme" uid="uid://lgbn2kxj30su" path="res://Assets/Themes/ButtonTheme.tres" id="3_hsnlb"]
+[ext_resource type="AudioStream" uid="uid://c6abu486hb588" path="res://Assets/Music/yaymusic.mp3" id="4_g0ohe"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ojnr2"]
+font = ExtResource("1_ncuy2")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[node name="VictoryScreen" type="Control" unique_id=2038167373]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hsnlb")
+MainMenuPath = "res://Components/main_menu.tscn"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1229016132]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=222471100]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer" unique_id=657124417]
+z_index = 1
+layout_mode = 2
+text = "Congratulations
+You collected all the apples! "
+label_settings = SubResource("LabelSettings_ojnr2")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/PanelContainer" unique_id=951692563]
+layout_mode = 2
+texture = ExtResource("2_g0ohe")
+
+[node name="FinishButton" type="Button" parent="CanvasLayer" unique_id=881589866]
+offset_left = 466.0
+offset_top = 409.0
+offset_right = 672.0
+offset_bottom = 494.0
+theme = ExtResource("3_hsnlb")
+text = "Finish
+"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1133944970]
+stream = ExtResource("4_g0ohe")
+pitch_scale = 0.9
+autoplay = true

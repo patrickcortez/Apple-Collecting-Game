@@ -26,12 +26,18 @@ offset_bottom = 575.0
 [node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer" unique_id=1676120048]
 layout_mode = 2
 theme = ExtResource("2_h2cs7")
-text = "Basic Guide:
+text = "Guide:
 
 Goal:
-Beat Collect apples
+Collect all the apples
 
 Controls:
 - Left Click: Move Everywhere & Collect Apples
 - Space: Pause the game
-- Shift + ` : Open Debug Console"
+- Shift + ` : Open Debug Console
+
+Note:
+
+There isn't a victory screen yet so one apple might be out of reach. =P"
+scroll_following = true
+scroll_following_visible_characters = true

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b0lvspcxyfrsk"]
+
+[ext_resource type="Texture2D" uid="uid://cfna6epwsjtfw" path="res://Assets/pause-icon.png" id="1_05byd"]
+[ext_resource type="Script" uid="uid://dr5o1q4vlqx3j" path="res://Scripts/PauseUi.cs" id="1_5pgew"]
+
+[node name="PauseUI" type="Control" unique_id=572055889]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5pgew")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1600965300]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 412.0
+offset_top = 222.0
+offset_right = 685.0
+offset_bottom = 495.0
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=1895040995]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("1_05byd")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dk5gdj4iyokor"]
 
 [ext_resource type="Texture2D" uid="uid://c10sui0ci5tqt" path="res://Assets/Gnome1-Left.png" id="1_savlf"]
-[ext_resource type="Script" uid="uid://ciwl22y4ra11p" path="res://GnomeBehavior.cs" id="1_wyrx8"]
+[ext_resource type="Script" uid="uid://7h11nqh3m1d0" path="res://Scripts/GnomeBehavior.cs" id="1_wyrx8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ojnr2"]
 size = Vector2(20, 22)
