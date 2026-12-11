@@ -54,7 +54,6 @@ position = Vector2(-183, 84)
 position = Vector2(23, 178)
 
 [node name="Apple6" parent="." unique_id=1457989093 instance=ExtResource("3_mpd4l")]
-visible = false
 position = Vector2(329, 172)
 
 [node name="StopWatch" type="Node" parent="." unique_id=223109254 groups=["clocks"]]
@@ -93,7 +92,7 @@ position = Vector2(-203, 133)
 [node name="Gnome" parent="." unique_id=999385928 instance=ExtResource("8_lyfpq")]
 z_index = 1
 y_sort_enabled = true
-position = Vector2(-2, 105)
+position = Vector2(4, 200)
 
 [node name="Shell" parent="." unique_id=795812520 node_paths=PackedStringArray("pause", "Gamemaster") instance=ExtResource("9_uqq66")]
 pause = NodePath("../PauseController")

@@ -62,6 +62,9 @@ namespace RandomForestGame.Scripts
                 case "score":
                     game.PScore += (int.TryParse(parts[1],out int res))? res:0;
                     break;
+                case "get-target":
+                    Print(game.GetTarget().ToString());
+                    break;
 
                 default:
                     PrintErr("{0} is not a Command", parts[0]);

@@ -57,7 +57,7 @@ public partial class WorldBehavior : Node2D
 			Map.EraseCell(LastKnownMousePosition);
 			LastKnownMousePosition = Map.LocalToMap(Map.ToLocal(GetGlobalMousePosition()));
 			
-            GD.Print("Setting Cell at ", LastKnownMousePosition);
+          //  GD.Print("Setting Cell at ", LastKnownMousePosition);
             Map.SetCell(LastKnownMousePosition, 0, PointingTileAtlas,0);
 		}
 
@@ -68,7 +68,7 @@ public partial class WorldBehavior : Node2D
                 debug.Write("Player Found!");
                 Vector2I PlayerPosition = Map.LocalToMap(Map.ToLocal(actual.GlobalPosition));
 				float Distance = PlayerPosition.DistanceTo(LastKnownMousePosition);
-				GD.Print("With a position of ", PlayerPosition," and a distance of: ",Distance, " and a target of ",LastKnownMousePosition);
+			//	GD.Print("With a position of ", PlayerPosition," and a distance of: ",Distance, " and a target of ",LastKnownMousePosition);
                 debug.Write("Player Position: {0}", PlayerPosition);
 
 

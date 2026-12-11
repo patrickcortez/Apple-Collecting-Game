@@ -49,7 +49,7 @@ public partial class AppleBehavior : Area2D
 
 			if(node is Player player)
 			{
-				GD.Print(String.Format("{0} just passed by me.. -w-",player.DisplayedName));
+				GD.Print(String.Format("Apple: {0} just passed by me.. -w-",player.DisplayedName));
 			}
 
 		};

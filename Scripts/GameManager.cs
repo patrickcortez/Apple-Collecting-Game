@@ -8,6 +8,9 @@ public partial class GameManager : Node2D
 {
 	// Called when the node enters the scene tree for the first time.
 	private int Apples;
+
+	public int GetTarget() => Apples;
+
 	[Export]
 	public PackedScene VictoryScreen;
 	private Node2D PossiblePlayer;
@@ -71,7 +74,7 @@ public partial class GameManager : Node2D
 	public override void _Process(double delta)
 	{
 
-		if(PScore == 1)
+		if(PScore == Apples)
 		{
 			GetTree().ChangeSceneToPacked(VictoryScreen);
 		}

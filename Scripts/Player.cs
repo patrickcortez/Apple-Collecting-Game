@@ -14,7 +14,7 @@ public partial class Player : CharacterBody2D
 		Score = 0;
 		Apples = GetTree().GetNodesInGroup("Apples");
 		LastKnownMouse = GlobalPosition;
-		ThisSprite = GetNode<Sprite2D>("Sprite");
+		ThisSprite = GetNode<AnimatedSprite2D>("SpriteAnim");
 		ThisLabel = GetNode<Label>("CanvasLayer/Counter");
 		ThisLabel.Text = $"Score: {Score}";
 		Score = 0;
@@ -39,12 +39,11 @@ public partial class Player : CharacterBody2D
     private Texture2D right { get; } = GD.Load<Texture2D>("res://Assets/Seymor-Right.png");
 
 
-	public string DisplayedName { get; set; } = "Theodore";
+	public string DisplayedName { get; set; } = "Seymore";
 
-	
     
 	//components
-	private Sprite2D ThisSprite;
+	private AnimatedSprite2D ThisSprite;
 	private Label ThisLabel;
 	
 
@@ -55,13 +54,33 @@ public partial class Player : CharacterBody2D
 
 	private void UpdateSprite()
 	{
-        if (LastKnownDirection.X > 0.0f)
-        {
-            ThisSprite.Texture = left;
+		if(LastKnownDirection == Vector2.Zero)
+		{
+            ThisSprite.Play("default_idle");
+			return;
         }
-        else if (LastKnownDirection.X < 0.0f)
-        {
-            ThisSprite.Texture = right;
+
+		if(Math.Abs(LastKnownDirection.X) >= Math.Abs(LastKnownDirection.Y))
+		{
+			if (LastKnownDirection.X > 0) 
+			{ 
+				ThisSprite.Play("walking-right"); 
+			} 
+			else 
+			{ 
+				ThisSprite.Play("walking-left"); 
+			}
+		}
+		else
+		{
+            if (LastKnownDirection.Y > 0)
+            {
+                ThisSprite.Play("walking-up");
+            }
+            else
+            {
+                ThisSprite.Play("walking-down");
+            }
         }
     }
 
@@ -134,7 +153,7 @@ public partial class Player : CharacterBody2D
 			LastKnownMouse = MousePosition;
 			float distanceToPos = GlobalPosition.DistanceTo(MousePosition);
 
-			GD.Print($"Distance of player to target: {distanceToPos}");
+		//	GD.Print($"Distance of player to target: {distanceToPos}");
 
 			if (distanceToPos > ArrivalThreshold)
 			{
@@ -150,6 +169,7 @@ public partial class Player : CharacterBody2D
 			else
 			{
 				Velocity = Vector2.Zero;
+				
 			}
 			
 
@@ -165,7 +185,9 @@ public partial class Player : CharacterBody2D
 			else
 			{
 				Velocity = Vector2.Zero;
-			}
+				LastKnownDirection = Vector2.Zero;
+
+            }
 
         }
 		//else
