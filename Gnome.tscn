@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dk5gdj4iyokor"]
 
-[ext_resource type="Texture2D" uid="uid://cnhy2a77ntd2t" path="res://Assets/Gnome1-Right.png" id="1_savlf"]
 [ext_resource type="Script" uid="uid://vamus7nfeby0" path="res://Scripts/GnomeTest.cs" id="1_wyrx8"]
+[ext_resource type="Texture2D" uid="uid://37cbp8gn2nra" path="res://Assets/Gnome-Jerome-facing-right.png" id="2_wyrx8"]
+[ext_resource type="AudioStream" uid="uid://cbtfdtnmfhlky" path="res://Assets/Music/gnome-help.mp3" id="3_2ybdr"]
 
 [sub_resource type="Curve2D" id="Curve2D_wyrx8"]
 _data = {
@@ -10,21 +11,34 @@ _data = {
 point_count = 5
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_emoma"]
+size = Vector2(19.279955, 19.740768)
 
 [node name="Node2D" type="Node2D" unique_id=999385928]
+y_sort_enabled = true
 
-[node name="Path2D" type="Path2D" parent="." unique_id=2097635866]
+[node name="Path2D" type="Path2D" parent="." unique_id=2097635866 node_paths=PackedStringArray("MyAudio")]
+z_index = 1
+y_sort_enabled = true
 curve = SubResource("Curve2D_wyrx8")
 script = ExtResource("1_wyrx8")
+MyAudio = NodePath("../AudioStreamPlayer2D")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=381122577]
 position = Vector2(179, 3)
 rotation = -1.5991576
+rotates = false
 
 [node name="Area2D" type="Area2D" parent="Path2D/PathFollow2D" unique_id=2101778876]
 
 [node name="Sprite2D" type="Sprite2D" parent="Path2D/PathFollow2D/Area2D" unique_id=1435341280]
-texture = ExtResource("1_savlf")
+rotation = 1.5707964
+scale = Vector2(0.66409636, 0.54163057)
+texture = ExtResource("2_wyrx8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Path2D/PathFollow2D/Area2D" unique_id=1816020863]
+position = Vector2(0.36002254, -0.12960815)
 shape = SubResource("RectangleShape2D_emoma")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2002699835]
+stream = ExtResource("3_2ybdr")
+pitch_scale = 0.57

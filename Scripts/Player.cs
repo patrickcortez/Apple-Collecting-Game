@@ -1,6 +1,8 @@
+using ExportTooltips;
 using Godot;
 using Godot.Collections;
 using System;
+using System.Linq;
 
 public partial class Player : CharacterBody2D
 {
@@ -8,6 +10,18 @@ public partial class Player : CharacterBody2D
 
 	[Signal]
 	public delegate void PickedUpAppleEventHandler();
+
+	[Export]
+	[ExportTooltip("Dialogue Window to be used in dialogues")]
+	public DialogueWindow window;
+
+	private Node[] npcs;
+
+	private bool shouldMove = true;
+
+	[Signal]
+	public delegate void DialogueRecievedEventHandler();
+
 	public override void _Ready()
 	{
 		// get all apples in the scene tree
@@ -19,10 +33,82 @@ public partial class Player : CharacterBody2D
 		ThisLabel.Text = $"Score: {Score}";
 		Score = 0;
 		ShouldStop = false;
+		window.Visible = false;
         ListenToApples();
+
+		npcs = GetTree().GetNodesInGroup("Npcs").ToArray();
+
+		if (npcs.Length is 0) GD.PrintErr("No npcs detected");
+		else GD.Print("Npc amount: ", npcs.Length);
+
+		foreach(Node node in npcs)
+		{
+			GD.Print("Node name: ",node.Name);
+			if(node is Node2D n2d)
+			{
+				GD.Print(n2d.Name, " is Node2d");
+				if(n2d is NPCBehavior behave)
+				{
+					GD.Print(n2d.Name, " is NPCBehavior!");
+
+					behave.DialogueStart += (dialogue) =>
+					{
+						try
+						{
+							if (dialogue.Dialogues.Length is 0) GD.Print("There are no dialogue nodes");
+
+							GD.Print("Dialogue Recieved, with ", dialogue.Dialogues.Length, " nodes");
+
+							window.Visible = true;
+							window.SetDialogue(dialogue);
+							window.DialogueExit += () => {
+
+								window.Visible = false;
+								shouldMove = true;
+							
+							};
+
+							window.DialogueButtonPressed += (buttonName,characterName) => {
+
+
+								if (characterName.Equals("Gina", StringComparison.OrdinalIgnoreCase))
+								{
+									if(buttonName is "Help")
+									{
+
+									}
+								}
+
+							
+							};
+							shouldMove = false;
+							EmitSignal(SignalName.DialogueRecieved);
+
+						}catch(Exception ex)
+						{
+							GD.PrintErr(ex);
+						}
+					};
+					
+				}
+				else
+				{
+					continue;
+				}
+			}
+			else
+			{
+				GD.PrintErr(node.Name, " is not Node2D");
+				continue;
+			}
+		}
+
+
+
 
     }
 
+	
 
 	private int Score = 0;
 	[Export]
@@ -195,7 +281,14 @@ public partial class Player : CharacterBody2D
 		//	Velocity = Vector2.Zero;
 		//}
 
-        MoveAndSlide();
+		if (shouldMove)
+		{
+            MoveAndSlide();
+		}
+		else
+		{
+			return;
+		}
 
 
 

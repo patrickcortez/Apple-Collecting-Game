@@ -1,0 +1,74 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://y3uornedft06"]
+
+[ext_resource type="Texture2D" uid="uid://crgxf5u4xkt47" path="res://Assets/Gina-Idle.png" id="1_vcp0k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5e7ka"]
+atlas = ExtResource("1_vcp0k")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho6iw"]
+atlas = ExtResource("1_vcp0k")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8wwcm"]
+atlas = ExtResource("1_vcp0k")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31gl8"]
+atlas = ExtResource("1_vcp0k")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_624ck"]
+atlas = ExtResource("1_vcp0k")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3b7p4"]
+atlas = ExtResource("1_vcp0k")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwqsa"]
+atlas = ExtResource("1_vcp0k")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jvbf"]
+atlas = ExtResource("1_vcp0k")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8l5xl"]
+atlas = ExtResource("1_vcp0k")
+region = Rect2(256, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5e7ka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho6iw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8wwcm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31gl8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_624ck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3b7p4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwqsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jvbf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8l5xl")
+}],
+"loop": 2,
+"name": &"default_idle",
+"speed": 5.0
+}]

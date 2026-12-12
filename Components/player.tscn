@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://ciktap6fsys8n" path="res://Assets/Seymore-walking-left.png" id="4_3p78x"]
 [ext_resource type="Texture2D" uid="uid://d2bmwnr3wlbjy" path="res://Assets/Seymore-walking-right.png" id="5_krmi5"]
 [ext_resource type="Texture2D" uid="uid://dg4br277pfv83" path="res://Assets/Seymore-walking-forward.png" id="6_xnnpf"]
+[ext_resource type="PackedScene" uid="uid://d1yi5oc1esq3o" path="res://Components/dialogue.tscn" id="8_jorlj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ojnr2"]
 size = Vector2(18, 24)
@@ -250,8 +251,9 @@ shadow_size = 0
 
 [node name="Player" type="Node2D" unique_id=74380540]
 
-[node name="Body" type="CharacterBody2D" parent="." unique_id=1913073028]
+[node name="Body" type="CharacterBody2D" parent="." unique_id=1913073028 node_paths=PackedStringArray("window")]
 script = ExtResource("1_6d8je")
+window = NodePath("CanvasLayer/Dialogue")
 MovementSpeed = 50.0
 
 [node name="Collision" type="CollisionShape2D" parent="Body" unique_id=1053158261]
@@ -260,7 +262,9 @@ shape = SubResource("RectangleShape2D_ojnr2")
 
 [node name="SpriteAnim" type="AnimatedSprite2D" parent="Body" unique_id=75715443]
 sprite_frames = SubResource("SpriteFrames_ojnr2")
-animation = &"walking-up"
+animation = &"default_idle"
+autoplay = "default_idle"
+frame_progress = 0.49608603
 
 [node name="Camera2D" type="Camera2D" parent="Body" unique_id=1686628636]
 position = Vector2(-1, 0)
@@ -278,14 +282,17 @@ z_index = 5
 texture_filter = 1
 anchors_preset = -1
 anchor_left = 0.027
-anchor_top = 0.827
-anchor_right = 0.119
-anchor_bottom = 0.95800006
-offset_left = -0.10400009
-offset_top = 0.104003906
-offset_right = -0.08799744
-offset_bottom = 0.21594238
+anchor_top = 0.36400002
+anchor_right = 0.12200001
+anchor_bottom = 0.49500003
+offset_left = 2.896
+offset_top = 0.12799072
+offset_right = -0.54400635
+offset_bottom = 0.23999023
 theme_override_font_sizes/font_size = 80
 text = "ssss"
 label_settings = SubResource("LabelSettings_n7csw")
 text_direction = 3
+
+[node name="Dialogue" parent="Body/CanvasLayer" unique_id=1195910581 node_paths=PackedStringArray("player") instance=ExtResource("8_jorlj")]
+player = NodePath("../..")

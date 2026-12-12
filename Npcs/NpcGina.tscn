@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ckw45j7nv1jnr"]
+
+[ext_resource type="Script" uid="uid://b6mhkvhrongpq" path="res://Scripts/NPCBehavior.cs" id="1_08gp6"]
+[ext_resource type="SpriteFrames" uid="uid://y3uornedft06" path="res://Assets/SpriteFrames/GinaFrames.tres" id="2_8im24"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ojnr2"]
+
+[node name="NPC" type="Node2D" unique_id=541109333 node_paths=PackedStringArray("MyArea", "Anim")]
+script = ExtResource("1_08gp6")
+MyArea = NodePath("Area2D")
+Anim = NodePath("Area2D/AnimatedSprite2D")
+Filepath = "res://Assets/Dialogues/Example-Dialogue.json"
+metadata/_edit_horizontal_guides_ = [-22.0]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1899487867]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=426633275]
+shape = SubResource("RectangleShape2D_ojnr2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1759791702]
+position = Vector2(1.7763568e-15, -5.000002)
+scale = Vector2(0.734375, 0.93749994)
+sprite_frames = ExtResource("2_8im24")
+animation = &"default_idle"
+autoplay = "default_idle"

@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=4 uid="uid://t3nhagy0eu5u"]
 
 [ext_resource type="FontFile" uid="uid://bw2ni15v6b7md" path="res://Assets/Font/SHPinscher-Regular.otf" id="1_eekeb"]
+[ext_resource type="Texture2D" uid="uid://b8p51t2dikmst" path="res://Assets/UI/UI-Sheet.png" id="2_l6h36"]
 
 [sub_resource type="Image" id="Image_l6h36"]
 data = {
@@ -1108,11 +1109,9 @@ expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0vvkp"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t326h"]
+texture = ExtResource("2_l6h36")
+region_rect = Rect2(0, 32, 64, 64)
 
 [resource]
 default_font = ExtResource("1_eekeb")
@@ -1149,4 +1148,4 @@ RichTextLabel/fonts/mono_font = SubResource("FontFile_0ab4s")
 RichTextLabel/fonts/normal_font = ExtResource("1_eekeb")
 RichTextLabel/icons/horizontal_rule = SubResource("ImageTexture_nxdwq")
 RichTextLabel/styles/focus = SubResource("StyleBoxFlat_k558t")
-RichTextLabel/styles/normal = SubResource("StyleBoxEmpty_0vvkp")
+RichTextLabel/styles/normal = SubResource("StyleBoxTexture_t326h")

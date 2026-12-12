@@ -7,40 +7,64 @@
       "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\applebehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\applebehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\npcbehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\npcbehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\gnometest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\gnometest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\dialoguewindow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\dialoguewindow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\components\\worldbehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:components\\worldbehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\parentplayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\parentplayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\gnomebehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\gnomebehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\dialoguecore\\dialoguemaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\dialoguecore\\dialoguemaster.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\commander.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\commander.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\dialoguecore\\dialogue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\dialoguecore\\dialogue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\dialoguecore\\dialoguenode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\dialoguecore\\dialoguenode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\parentplayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\parentplayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\gnometest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\gnometest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\applebehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\applebehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\Mouse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Scripts\\Mouse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\components\\worldbehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:components\\worldbehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\gnomebehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\gnomebehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\components\\victoryscreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:components\\victoryscreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|solutionrelative:scripts\\mainmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B6F4ED51-FADB-4D1C-B6F1-5FD7784603C9}|Random-Forest-Game.csproj|c:\\users\\patri\\onedrive\\documents\\random-forest-game\\scripts\\shell.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -58,7 +82,7 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 14,
               "Title": "VictoryScreen.cs",
               "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Components\\VictoryScreen.cs",
               "RelativeDocumentMoniker": "Components\\VictoryScreen.cs",
@@ -68,6 +92,7 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-09T05:40:49.897Z",
               "IsPinned": true,
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -78,7 +103,7 @@
               "RelativeDocumentMoniker": "Scripts\\Player.cs",
               "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\Player.cs",
               "RelativeToolTip": "Scripts\\Player.cs",
-              "ViewState": "AgIAACAAAAAAAAAAAIAwwCkAAAA1AAAAAAAAAA==",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAlwE4AAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-08T13:47:40.53Z",
               "IsPinned": true,
@@ -87,7 +112,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 5,
               "Title": "GameManager.cs",
               "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\GameManager.cs",
               "RelativeDocumentMoniker": "Scripts\\GameManager.cs",
@@ -102,7 +127,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 4,
               "Title": "Commander.cs",
               "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\Commander.cs",
               "RelativeDocumentMoniker": "Scripts\\Commander.cs",
@@ -117,27 +142,112 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AppleBehavior.cs",
-              "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\AppleBehavior.cs",
-              "RelativeDocumentMoniker": "Scripts\\AppleBehavior.cs",
-              "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\AppleBehavior.cs",
-              "RelativeToolTip": "Scripts\\AppleBehavior.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAjwDMAAABUAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "DialogueWindow.cs",
+              "DocumentMoniker": "C:\\USERS\\PATRI\\ONEDRIVE\\DOCUMENTS\\RANDOM-FOREST-GAME\\Scripts\\DialogueWindow.cs",
+              "RelativeDocumentMoniker": "Scripts\\DialogueWindow.cs",
+              "ToolTip": "C:\\USERS\\PATRI\\ONEDRIVE\\DOCUMENTS\\RANDOM-FOREST-GAME\\Scripts\\DialogueWindow.cs",
+              "RelativeToolTip": "Scripts\\DialogueWindow.cs",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAiwKgAAABKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T12:28:21.417Z",
+              "WhenOpened": "2026-12-12T05:38:25.639Z",
+              "IsPinned": true,
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NPCBehavior.cs",
+              "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\NPCBehavior.cs",
+              "RelativeDocumentMoniker": "Scripts\\NPCBehavior.cs",
+              "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\NPCBehavior.cs",
+              "RelativeToolTip": "Scripts\\NPCBehavior.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwBgAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T07:01:54.228Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Dialogue.cs",
+              "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\DialogueCore\\Dialogue.cs",
+              "RelativeDocumentMoniker": "Scripts\\DialogueCore\\Dialogue.cs",
+              "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\DialogueCore\\Dialogue.cs",
+              "RelativeToolTip": "Scripts\\DialogueCore\\Dialogue.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwA4AAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T05:16:45.106Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "DialogueMaster.cs",
+              "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\DialogueCore\\DialogueMaster.cs",
+              "RelativeDocumentMoniker": "Scripts\\DialogueCore\\DialogueMaster.cs",
+              "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\DialogueCore\\DialogueMaster.cs",
+              "RelativeToolTip": "Scripts\\DialogueCore\\DialogueMaster.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAEwBEAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T05:22:09.077Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DialogueNode.cs",
+              "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\DialogueCore\\DialogueNode.cs",
+              "RelativeDocumentMoniker": "Scripts\\DialogueCore\\DialogueNode.cs",
+              "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\DialogueCore\\DialogueNode.cs",
+              "RelativeToolTip": "Scripts\\DialogueCore\\DialogueNode.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T05:18:53.693Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Mouse.cs",
+              "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\Mouse.cs",
+              "RelativeDocumentMoniker": "Scripts\\Mouse.cs",
+              "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\Mouse.cs",
+              "RelativeToolTip": "Scripts\\Mouse.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACwAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T03:00:02.487Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "GnomeTest.cs",
+              "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\GnomeTest.cs",
+              "RelativeDocumentMoniker": "Scripts\\GnomeTest.cs",
+              "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\GnomeTest.cs",
+              "RelativeToolTip": "Scripts\\GnomeTest.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAowB8AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T11:51:24.111Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
               "Title": "WorldBehavior.cs",
               "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Components\\WorldBehavior.cs",
               "RelativeDocumentMoniker": "Components\\WorldBehavior.cs",
               "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Components\\WorldBehavior.cs",
               "RelativeToolTip": "Components\\WorldBehavior.cs",
-              "ViewState": "AgIAAC8AAAAAAAAAAAAUwDsAAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAACoAAAAAAAAAAAAIwDwAAABIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-11T12:17:50.193Z",
               "EditorCaption": "",
@@ -145,7 +255,21 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 13,
+              "Title": "GnomeBehavior.cs",
+              "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\GnomeBehavior.cs",
+              "RelativeDocumentMoniker": "Scripts\\GnomeBehavior.cs",
+              "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\GnomeBehavior.cs",
+              "RelativeToolTip": "Scripts\\GnomeBehavior.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAYwA8AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T11:29:56.765Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
               "Title": "MainMenu.cs",
               "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\MainMenu.cs",
               "RelativeDocumentMoniker": "Scripts\\MainMenu.cs",
@@ -154,26 +278,25 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-11T12:17:45.774Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "GnomeTest.cs",
-              "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\GnomeTest.cs",
-              "RelativeDocumentMoniker": "Scripts\\GnomeTest.cs",
-              "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\GnomeTest.cs",
-              "RelativeToolTip": "Scripts\\GnomeTest.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAQwBEAAAA2AAAAAAAAAA==",
+              "DocumentIndex": 10,
+              "Title": "AppleBehavior.cs",
+              "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\AppleBehavior.cs",
+              "RelativeDocumentMoniker": "Scripts\\AppleBehavior.cs",
+              "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\AppleBehavior.cs",
+              "RelativeToolTip": "Scripts\\AppleBehavior.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAIAywCoAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T11:51:24.111Z",
+              "WhenOpened": "2026-12-11T12:28:21.417Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 8,
               "Title": "ParentPlayer.cs",
               "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\ParentPlayer.cs",
               "RelativeDocumentMoniker": "Scripts\\ParentPlayer.cs",
@@ -187,21 +310,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "GnomeBehavior.cs",
-              "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\GnomeBehavior.cs",
-              "RelativeDocumentMoniker": "Scripts\\GnomeBehavior.cs",
-              "ToolTip": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\GnomeBehavior.cs",
-              "RelativeToolTip": "Scripts\\GnomeBehavior.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAADAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T11:29:56.765Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 16,
               "Title": "Shell.cs",
               "DocumentMoniker": "C:\\Users\\patri\\OneDrive\\Documents\\random-forest-game\\Scripts\\Shell.cs",
               "RelativeDocumentMoniker": "Scripts\\Shell.cs",

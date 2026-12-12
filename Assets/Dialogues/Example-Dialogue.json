@@ -1,0 +1,29 @@
+{
+	"Name":"Gina",
+	"Dialogues": [
+		{
+			"Name": "Start",
+			"Lines": [
+				"Oh hey Seymore.",
+				"What're you upto?"
+			],
+			"Responses": ["Collecting Apples", "Ignore"]
+		},
+		{
+			"Name": "Collecting Apples",
+			"Lines": ["Oh thats interesting. See ya around I guess"],
+			"Responses": ["What about you?", "Goodbye"]
+			
+		},
+		{
+			"Name": "Ignore",
+			"Lines": ["*Gina keeps staring while doing somethinh in the bush...*"],
+			"Responses": ["", ""]
+		},
+		{
+			"Name": "What about you?",
+			"Lines":["Oh.. I'm just, you know.. doing stuff.."],
+			"Responses":["Goodbye"]
+		}
+	]
+}

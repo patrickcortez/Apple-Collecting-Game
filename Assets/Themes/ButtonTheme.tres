@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://lgbn2kxj30su"]
 
 [ext_resource type="FontFile" uid="uid://bw2ni15v6b7md" path="res://Assets/Font/SHPinscher-Regular.otf" id="1_vnygf"]
+[ext_resource type="Texture2D" uid="uid://b8p51t2dikmst" path="res://Assets/UI/UI-Sheet.png" id="2_iu3vn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iu3vn"]
 content_margin_left = 4.0
@@ -35,41 +36,17 @@ expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_86iin"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.225, 0.225, 0.225, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_63qio"]
+texture = ExtResource("2_iu3vn")
+region_rect = Rect2(192, 0, 64, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sfe2f"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ojnr2"]
+texture = ExtResource("2_iu3vn")
+region_rect = Rect2(0.05400467, -0.25278473, 63.945995, 32.252785)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_43tf2"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0, 0, 0, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iu3vn"]
+texture = ExtResource("2_iu3vn")
+region_rect = Rect2(128, 32, 64, 32)
 
 [resource]
 default_font = ExtResource("1_vnygf")
@@ -95,6 +72,6 @@ Button/font_sizes/font_size = 29
 Button/fonts/font = ExtResource("1_vnygf")
 Button/styles/disabled = SubResource("StyleBoxFlat_iu3vn")
 Button/styles/focus = SubResource("StyleBoxFlat_k558t")
-Button/styles/hover = SubResource("StyleBoxFlat_86iin")
-Button/styles/normal = SubResource("StyleBoxFlat_sfe2f")
-Button/styles/pressed = SubResource("StyleBoxFlat_43tf2")
+Button/styles/hover = SubResource("StyleBoxTexture_63qio")
+Button/styles/normal = SubResource("StyleBoxTexture_ojnr2")
+Button/styles/pressed = SubResource("StyleBoxTexture_iu3vn")

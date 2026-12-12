@@ -25,6 +25,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="Random-Forest-Game"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/export_tooltips/plugin.cfg")
+
 [global_group]
 
 Apples="Apples the Player needs to Collect"

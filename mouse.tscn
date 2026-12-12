@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dqql8xni8d13c"]
+
+[ext_resource type="Script" uid="uid://cj20m3jagh8e4" path="res://Scripts/Mouse.cs" id="1_tewyd"]
+[ext_resource type="Texture2D" uid="uid://ckiuohecd03rt" path="res://Assets/Mouse-Right.png" id="2_1jbr0"]
+[ext_resource type="AudioStream" uid="uid://ds7u10il3kkfk" path="res://Assets/Music/Mouse-sfx.mp3" id="3_1jbr0"]
+
+[sub_resource type="Curve2D" id="Curve2D_18cwl"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 179, 3, 0, 0, 0, 0, 175, -138, 0, 0, 0, 0, -53, -139, 0, 0, 0, 0, -53, -5, 0, 0, 0, 0, 179, 1)
+}
+point_count = 5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86rlw"]
+size = Vector2(19.279955, 19.740768)
+
+[node name="Mouse" type="Node2D" unique_id=2080768119]
+y_sort_enabled = true
+
+[node name="Path2D" type="Path2D" parent="." unique_id=549076623 node_paths=PackedStringArray("MyAudio")]
+z_index = 2
+curve = SubResource("Curve2D_18cwl")
+script = ExtResource("1_tewyd")
+MyAudio = NodePath("../AudioStreamPlayer2D")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=618644684]
+position = Vector2(154.31155, 0.3615056)
+rotation = -1.5991576
+progress = 710.4359
+rotates = false
+
+[node name="Area2D" type="Area2D" parent="Path2D/PathFollow2D" unique_id=2034027726]
+
+[node name="Sprite2D" type="Sprite2D" parent="Path2D/PathFollow2D/Area2D" unique_id=1145607857]
+rotation = 1.5707964
+scale = Vector2(0.66409636, 0.54163057)
+texture = ExtResource("2_1jbr0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Path2D/PathFollow2D/Area2D" unique_id=2099235260]
+position = Vector2(0.36002254, -0.12960815)
+shape = SubResource("RectangleShape2D_86rlw")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=785280371]
+position = Vector2(0, -8.6426735e-07)
+stream = ExtResource("3_1jbr0")
