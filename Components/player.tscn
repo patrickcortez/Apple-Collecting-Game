@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bt6l4n047o5ow"]
 
 [ext_resource type="Script" uid="uid://bj1tkfoml4ngr" path="res://Scripts/Player.cs" id="1_6d8je"]
+[ext_resource type="Script" uid="uid://coilifx3frbxu" path="res://Components/PlayerNode.cs" id="1_krmi5"]
 [ext_resource type="Texture2D" uid="uid://buslrscc0iaqq" path="res://Assets/Seymor-idle.png" id="2_i5ovi"]
 [ext_resource type="FontFile" uid="uid://bw2ni15v6b7md" path="res://Assets/Font/SHPinscher-Regular.otf" id="3_4qqls"]
 [ext_resource type="Texture2D" uid="uid://bgcd084hc5by2" path="res://Assets/Seymore-walking-backward.png" id="3_jorlj"]
@@ -8,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://d2bmwnr3wlbjy" path="res://Assets/Seymore-walking-right.png" id="5_krmi5"]
 [ext_resource type="Texture2D" uid="uid://dg4br277pfv83" path="res://Assets/Seymore-walking-forward.png" id="6_xnnpf"]
 [ext_resource type="PackedScene" uid="uid://d1yi5oc1esq3o" path="res://Components/dialogue.tscn" id="8_jorlj"]
+[ext_resource type="PackedScene" uid="uid://cdpfqwwws8f0m" path="res://Assets/Themes/inventory_slot.tscn" id="9_3p78x"]
+[ext_resource type="PackedScene" uid="uid://c8kc002j6fv7y" path="res://Components/quest_box.tscn" id="11_osqvv"]
+[ext_resource type="Theme" uid="uid://f1tfexo2gvwv" path="res://Assets/Themes/CheckBox.tres" id="12_tujrf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ojnr2"]
 size = Vector2(18, 24)
@@ -249,11 +253,16 @@ font_size = 70
 font_color = Color(0, 0, 0, 1)
 shadow_size = 0
 
-[node name="Player" type="Node2D" unique_id=74380540]
+[node name="Player" type="Node2D" unique_id=74380540 node_paths=PackedStringArray("Slots")]
+script = ExtResource("1_krmi5")
+Slots = [NodePath("Body/CanvasLayer/InventorySlots/InventorySlot1"), NodePath("Body/CanvasLayer/InventorySlots/InventorySlot2")]
 
-[node name="Body" type="CharacterBody2D" parent="." unique_id=1913073028 node_paths=PackedStringArray("window")]
+[node name="Body" type="CharacterBody2D" parent="." unique_id=1913073028 node_paths=PackedStringArray("window", "myHbox", "Slots", "QuestMaster")]
 script = ExtResource("1_6d8je")
 window = NodePath("CanvasLayer/Dialogue")
+myHbox = NodePath("CanvasLayer/InventorySlots")
+Slots = [NodePath("CanvasLayer/InventorySlots/InventorySlot1"), NodePath("CanvasLayer/InventorySlots/InventorySlot2")]
+QuestMaster = NodePath("CanvasLayer/QuestBox")
 MovementSpeed = 50.0
 
 [node name="Collision" type="CollisionShape2D" parent="Body" unique_id=1053158261]
@@ -285,7 +294,7 @@ anchor_left = 0.027
 anchor_top = 0.36400002
 anchor_right = 0.12200001
 anchor_bottom = 0.49500003
-offset_left = 2.896
+offset_left = -4.104
 offset_top = 0.12799072
 offset_right = -0.54400635
 offset_bottom = 0.23999023
@@ -295,4 +304,34 @@ label_settings = SubResource("LabelSettings_n7csw")
 text_direction = 3
 
 [node name="Dialogue" parent="Body/CanvasLayer" unique_id=1195910581 node_paths=PackedStringArray("player") instance=ExtResource("8_jorlj")]
+visible = false
+anchors_preset = -1
+offset_top = 4.0
 player = NodePath("../..")
+
+[node name="InventorySlots" type="HBoxContainer" parent="Body/CanvasLayer" unique_id=282200828]
+anchors_preset = -1
+anchor_left = 0.347
+anchor_top = 0.757
+anchor_right = 0.64100003
+anchor_bottom = 1.0
+offset_left = 0.25598145
+offset_top = -3.5360107
+offset_right = 5.567993
+
+[node name="InventorySlot1" parent="Body/CanvasLayer/InventorySlots" unique_id=2107251934 instance=ExtResource("9_3p78x")]
+layout_mode = 2
+
+[node name="InventorySlot2" parent="Body/CanvasLayer/InventorySlots" unique_id=964059546 instance=ExtResource("9_3p78x")]
+layout_mode = 2
+
+[node name="QuestBox" parent="Body/CanvasLayer" unique_id=1982458247 instance=ExtResource("11_osqvv")]
+anchor_left = 0.84200007
+anchor_top = 0.323
+anchor_right = 1.0
+anchor_bottom = 0.57900006
+offset_left = 0.015930176
+offset_top = -0.3040161
+offset_right = 25.0
+offset_bottom = -22.192047
+CheckBoxTheme = ExtResource("12_tujrf")

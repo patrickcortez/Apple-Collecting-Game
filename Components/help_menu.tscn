@@ -27,19 +27,16 @@ offset_bottom = 575.0
 layout_mode = 2
 theme = ExtResource("2_h2cs7")
 theme_override_font_sizes/normal_font_size = 34
-text = "Guide:
+bbcode_enabled = true
+text = "[color=light_green]Guide[/color]:
 
-Goal:
-Collect all the apples
+[color=light_green]Goal[/color]:
+Collect all the [color=lime_green]apples[/color]
 
 Controls:
 - Left Click: Move & Collect Apples
 - Space: Pause the game
 - Shift + ` : Open Debug Console
-
-
-
-
 
 "
 scroll_following = true

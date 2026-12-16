@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dxhf7namj1joi"]
+
+[ext_resource type="Texture2D" uid="uid://bceqfqhb3gqv2" path="res://Assets/Apple.png" id="1_81rhs"]
+[ext_resource type="Script" uid="uid://7hjaqnehx7ap" path="res://Scripts/Resources/Item.cs" id="1_ut5w2"]
+
+[resource]
+script = ExtResource("1_ut5w2")
+Name = "Apple"
+MaxSize = 8
+Icon = ExtResource("1_81rhs")
+metadata/_custom_type_script = "uid://7hjaqnehx7ap"

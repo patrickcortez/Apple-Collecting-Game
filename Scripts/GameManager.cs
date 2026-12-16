@@ -9,6 +9,9 @@ public partial class GameManager : Node2D
 	// Called when the node enters the scene tree for the first time.
 	private int Apples;
 
+	[Signal]
+	public delegate void GameWinEventHandler();
+
 	public int GetTarget() => Apples;
 
 	[Export]
@@ -65,6 +68,16 @@ public partial class GameManager : Node2D
 			{
 				GD.PrintErr(ex);
 			}
+
+			player.QuestFinished += (title) =>
+			{
+				GD.Print(title);
+				if (title is "Collecting Apples")
+				{
+					GetTree().ChangeSceneToPacked(VictoryScreen);
+					EmitSignal(SignalName.GameWin);
+				}
+			};
 		};
 		
 
@@ -73,11 +86,5 @@ public partial class GameManager : Node2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-
-		if(PScore == Apples)
-		{
-			GetTree().ChangeSceneToPacked(VictoryScreen);
-		}
-
 	}
 }

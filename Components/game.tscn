@@ -9,8 +9,8 @@
 [ext_resource type="Script" uid="uid://dxlbfqaftfwko" path="res://Scripts/Components/StopWatch.cs" id="6_255bv"]
 [ext_resource type="FontFile" uid="uid://bw2ni15v6b7md" path="res://Assets/Font/SHPinscher-Regular.otf" id="7_f0dha"]
 [ext_resource type="PackedScene" uid="uid://ckw45j7nv1jnr" path="res://Npcs/NpcGina.tscn" id="7_h6ty2"]
-[ext_resource type="SpriteFrames" uid="uid://y3uornedft06" path="res://Assets/SpriteFrames/GinaFrames.tres" id="8_2jc44"]
-[ext_resource type="PackedScene" uid="uid://dk5gdj4iyokor" path="res://Gnome.tscn" id="8_lyfpq"]
+[ext_resource type="PackedScene" uid="uid://bkc3g8obyylus" path="res://Npcs/NPCGranny.tscn" id="8_2jc44"]
+[ext_resource type="PackedScene" uid="uid://dk5gdj4iyokor" path="res://Npcs/NPCGnome.tscn" id="8_lyfpq"]
 [ext_resource type="PackedScene" uid="uid://bbhiep871d8mi" path="res://Components/shell.tscn" id="9_uqq66"]
 [ext_resource type="Script" uid="uid://cktld8i3t21g6" path="res://Scripts/PauseController.cs" id="10_nmt1a"]
 [ext_resource type="PackedScene" uid="uid://b0lvspcxyfrsk" path="res://Components/pause_ui.tscn" id="11_8dhrd"]
@@ -21,6 +21,9 @@ font = ExtResource("7_f0dha")
 font_size = 56
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_emoma"]
+font = ExtResource("7_f0dha")
+
 [node name="Game" type="Node2D" unique_id=417208317]
 script = ExtResource("1_d8g6k")
 VictoryScreen = ExtResource("2_66mre")
@@ -28,21 +31,28 @@ VictoryScreen = ExtResource("2_66mre")
 [node name="World" parent="." unique_id=1192744396 node_paths=PackedStringArray("debug") instance=ExtResource("1_8lesu")]
 debug = NodePath("../Shell")
 
-[node name="Player" parent="World" unique_id=74380540 groups=["Player"] instance=ExtResource("2_mpd4l")]
+[node name="Player" parent="World" unique_id=74380540 node_paths=PackedStringArray("gamemaster") groups=["Player"] instance=ExtResource("2_mpd4l")]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(44, 110)
+gamemaster = NodePath("../..")
 
 [node name="Gnome" parent="World" unique_id=999385928 groups=["Npcs"] instance=ExtResource("8_lyfpq")]
-position = Vector2(4, 200)
+position = Vector2(-481, 174)
 
 [node name="Mouse" parent="World" unique_id=2080768119 instance=ExtResource("13_y8kx0")]
-position = Vector2(3, 201)
+position = Vector2(-479, 174)
 
 [node name="Gina" parent="World" unique_id=541109333 groups=["Npcs"] instance=ExtResource("7_h6ty2")]
 z_index = 1
-position = Vector2(336, 78)
-MySpriteFrames = ExtResource("8_2jc44")
+position = Vector2(-376, 12)
+Filepath = "res://Assets/Dialogues/Gina-Dialogue.json"
+
+[node name="Grandma" parent="World" unique_id=634686514 groups=["Npcs"] instance=ExtResource("8_2jc44")]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(186, 95)
+Filepath = "res://Assets/Dialogues/Granny-Dialogue.json"
 
 [node name="Apple" parent="." unique_id=419878718 instance=ExtResource("3_mpd4l")]
 position = Vector2(246, 52)
@@ -78,10 +88,15 @@ metadata/_custom_type_script = "uid://dxlbfqaftfwko"
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=303334958]
 
 [node name="lbl_clock" type="Label" parent="CanvasLayer" unique_id=902276723]
-offset_left = 487.0
-offset_top = 3.0
-offset_right = 532.0
-offset_bottom = 29.0
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.0050000004
+anchor_right = 0.578
+anchor_bottom = 0.117000006
+offset_left = 2.0
+offset_top = 4.7599998
+offset_right = 0.14398193
+offset_bottom = 0.18399811
 text = "Time"
 label_settings = SubResource("LabelSettings_ojnr2")
 
@@ -111,3 +126,28 @@ Gamemaster = NodePath("..")
 script = ExtResource("10_nmt1a")
 PauseUI = NodePath("../CanvasLayer/PauseUI")
 metadata/_custom_type_script = "uid://cktld8i3t21g6"
+
+[node name="Label" type="Label" parent="." unique_id=2116687794]
+z_index = 1
+offset_left = 1594.0
+offset_top = 43.0
+offset_right = 1726.0
+offset_bottom = 92.0
+text = "[Village Location]
+Coming Soon!"
+label_settings = SubResource("LabelSettings_emoma")
+
+[node name="Label2" type="Label" parent="." unique_id=608462087]
+z_index = 1
+anchors_preset = -1
+anchor_left = -12.018001
+anchor_top = -0.74500006
+anchor_right = -12.018001
+anchor_bottom = -0.74500006
+offset_left = -700.0
+offset_top = 42.0
+offset_right = -568.0
+offset_bottom = 91.0
+text = "[DeepForest Location]
+Coming Soon!"
+label_settings = SubResource("LabelSettings_emoma")

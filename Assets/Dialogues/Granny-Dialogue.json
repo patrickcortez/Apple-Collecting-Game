@@ -1,0 +1,36 @@
+{
+	"Name":"Granny June",
+	"Dialogues":[
+		
+			{
+			"Name": "Start",
+			"Lines": [
+				"If it isn't my favorite [color=light_steel_blue]grandson[/color].",
+				"Are you ready to help me out?"
+			],
+			"Responses": ["Yes Grandma", "Ignore"]
+			},
+		
+			{
+			"Name": "Yes Grandma",
+			"Lines": [
+				"Great!",
+				"Now I need you to collect 8 [color=lime_green]apples[/color] around the forest."
+			],
+			"Responses": ["I'm on it"],
+			"GiveQuest":true
+			},
+			{
+				"Name": "I'm on it",
+				"Lines":[
+					"Take care!"
+				],
+				"Responses":["Leave"]
+			}
+	],
+	"Color":"pale_violet_red",
+	"hasNextNode":true,
+	"NextNode":"res://Assets/Dialogues/Granny-QuestRecieved.json"
+		
+	
+}

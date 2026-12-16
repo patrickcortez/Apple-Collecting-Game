@@ -1,0 +1,36 @@
+{
+	"Name":"Granny June",
+	"Dialogues":[
+		
+			{
+			"Name": "Start",
+			"Lines": [
+				"Have you finished collecting all the apples?",
+				"-[i]Granny June[/i] smiles widely-"
+			],
+			"Responses": ["Not yet Grandma", "Yes Grandma" ,"Leave"]
+			},
+		
+			{
+				"Name": "Yes Grandma",
+				"Lines": [
+					"Great!",
+					"I knew you could do it!",
+					"Now we can give these to the mayor."
+				],
+				"Responses": ["Leave"],
+				"Dependency": {
+					"Required":true,
+					"Requirement":"Collect 8 Apples around the map"
+				}
+			},
+			{
+				"Name": "Not yet Grandma",
+				"Lines":[
+					"You better hurry, those apples wont pick them selves"
+				],
+				"Responses":["Leave"]
+			}
+	],
+	"Color":"pale_violet_red"
+}

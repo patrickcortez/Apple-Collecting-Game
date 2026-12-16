@@ -1,6 +1,7 @@
 using ExportTooltips;
 using Godot;
 using RandomForestGame.Scripts.DialogueCore;
+using RandomForestGame.Scripts.QuestCore;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
@@ -30,6 +31,9 @@ public partial class DialogueWindow : Control
 	[Signal]
 	public delegate void DialogueButtonPressedEventHandler(string ButtonName,string CharacterName);
 
+	[Signal]
+	public delegate void QuestRecievedEventHandler(Quest New);
+
 	public void SetDialogue(Dialogue temp)
 	{
 		dialogue = temp;
@@ -48,9 +52,11 @@ public partial class DialogueWindow : Control
 
 		// --[Setup Dialogue]--
 
-		player.DialogueRecieved += () => {
+		player.DialogueRecieved += (quest) => {
 
-			SetupDialogue();
+			GD.Print("Dialogue window quest path: ",quest);
+
+			SetupDialogue(quest);
 		
 		};
 
@@ -99,15 +105,22 @@ public partial class DialogueWindow : Control
 
 	private string CurrentCharacter ="";
 
-	private void SetupDialogue(string dialoguename="Start")
+	private void SetupDialogue(string quest="",string dialoguename="Start")
 	{
 		try
 		{
+			myName.RemoveThemeColorOverride("font_color");
 			PopChildrenHbox();
 			myRTL.Clear();
 			DialogueNode starting = dialogue.Dialogues.FirstOrDefault(item => item.Name == dialoguename);
 			myName.Text = dialogue.Name;
 			CurrentCharacter = dialoguename;
+
+			if (!string.IsNullOrEmpty(dialogue.Color))
+			{
+				
+				myName.AddThemeColorOverride("font_color", Color.FromString(dialogue.Color,Color.Color8(0,0,0)));
+			}
 
 			StringBuilder builder = new();
 			Node tmp = new();
@@ -120,11 +133,17 @@ public partial class DialogueWindow : Control
 
 			myRTL.AppendText(builder.ToString());
 
+			if (starting.GiveQuest)
+			{
+				Quest New = QuestMaster.GetQuest(quest);
+				EmitSignal(SignalName.QuestRecieved, New);
+			}
+
 
 
 			if (starting.Responses.Length is 0) GD.PrintErr("There are 0 responses in this dialogue node");
 
-			AddResponses(starting.Responses);
+			AddResponses(starting.Responses,quest);
 
 
 		}catch(Exception ex)
@@ -133,7 +152,7 @@ public partial class DialogueWindow : Control
 		} 
 	}
 
-	private void AddResponses(IEnumerable<string> Responses)
+	private void AddResponses(IEnumerable<string> Responses,string quest="")
 	{
         List<Button> Buttons = new();
         foreach (var item in Responses)
@@ -142,6 +161,8 @@ public partial class DialogueWindow : Control
             {
                 continue;
             }
+
+		
 
             Button myButton = new()
             {
@@ -163,6 +184,13 @@ public partial class DialogueWindow : Control
                 myButton.Pressed += () =>
                 {
                     DialogueNode target = dialogue.Dialogues.FirstOrDefault(elem => elem.Name == item);
+
+                    if (target.GiveQuest)
+                    {
+                        Quest New = QuestMaster.GetQuest(quest);
+                        EmitSignal(SignalName.QuestRecieved, New);
+                    }
+
                     myRTL.Clear();
                     myRTL.AppendText(FlattenContainer(target.Lines));
 

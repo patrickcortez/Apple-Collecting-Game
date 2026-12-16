@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bkc3g8obyylus"]
+
+[ext_resource type="Script" uid="uid://b6mhkvhrongpq" path="res://Scripts/NPCBehavior.cs" id="1_38cx7"]
+[ext_resource type="Texture2D" uid="uid://cg1fieboweeoe" path="res://Assets/GrannyIdle-Sheet.png" id="2_0c28u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ojnr2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_he71s"]
+atlas = ExtResource("2_0c28u")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltnvk"]
+atlas = ExtResource("2_0c28u")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvc3m"]
+atlas = ExtResource("2_0c28u")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oolmu"]
+atlas = ExtResource("2_0c28u")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qy1tl"]
+atlas = ExtResource("2_0c28u")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87eu7"]
+atlas = ExtResource("2_0c28u")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjt0p"]
+atlas = ExtResource("2_0c28u")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2vnt"]
+atlas = ExtResource("2_0c28u")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vy23"]
+atlas = ExtResource("2_0c28u")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ojnr2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_he71s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ltnvk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hvc3m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oolmu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qy1tl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87eu7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjt0p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s2vnt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vy23")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="NPC" type="Node2D" unique_id=541109333 node_paths=PackedStringArray("MyArea")]
+script = ExtResource("1_38cx7")
+MyArea = NodePath("Area2D")
+DisplayedName = "Granny June"
+Filepath = "res://Assets/Dialogues/Example-Dialogue.json"
+QuestFile = "res://Assets/Quests/Granny-Quest.json"
+metadata/_edit_horizontal_guides_ = [-22.0]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1899487867]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=426633275]
+shape = SubResource("RectangleShape2D_ojnr2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1759791702]
+position = Vector2(-5.9604645e-08, -5)
+scale = Vector2(0.77343744, 0.9687499)
+sprite_frames = SubResource("SpriteFrames_ojnr2")
+autoplay = "default"

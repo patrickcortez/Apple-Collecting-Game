@@ -1,0 +1,30 @@
+{
+	"Name":"Gina",
+	"Dialogues": [
+		{
+			"Name": "Start",
+			"Lines": [
+				"Oh hey Seymore.",
+				"What are you doing?"
+			],
+			"Responses": ["Collecting Apples", "-Walk away-"]
+		},
+		{
+			"Name": "Collecting Apples",
+			"Lines": ["Oh thats interesting... See ya around I guess"],
+			"Responses": ["What about you?", "Goodbye"]
+			
+		},
+		{
+			"Name": "-Walk away-",
+			"Lines": ["*[color=magenta]Gina[/color] stares at [color=khaki]Jerome[/color] being chased by her pet [color=red]rat[/color]*"],
+			"Responses": ["Leave"]
+		},
+		{
+			"Name": "What about you?",
+			"Lines":["I'm just watching my pet [color=lime_green]rat[/color] chase [color=khaki]Jerome[/color]","He's so afraid of rats"],
+			"Responses":["Goodbye"]
+		}
+	],
+	"Color":"magenta"
+}

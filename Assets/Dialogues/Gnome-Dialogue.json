@@ -1,0 +1,28 @@
+{
+	"Name":"Jerome the Gnome",
+	"Dialogues":[
+			{
+			"Name": "Start",
+			"Lines": [
+				"Help! Help me!",
+				"Anyone please!"
+			],
+			"Responses": ["What's wrong?", "Ignore"]
+			},
+			{
+			"Name": "What's wrong?",
+			"Lines": [
+				"[color=magenta]Gina[/color] she released her cursed [color=red]rat[/color]",
+				"And now it wont stop chasing me!"
+			],
+			"Responses": ["I'll help", "Goodbye"]
+			},
+			{
+				"Name":"I'll help",
+				"Lines":["Hurryyyy!"],
+				"Responses":["Leave"]
+			}
+			
+	],
+	"Color":"khaki"
+}

@@ -1,0 +1,28 @@
+{
+	"Name":"Collecting Apples",
+	"Tasks":[
+		
+		{
+			"Title": "Collect 8 Apples around the map",
+			"Finished": false,
+			"Type":0,
+			"ItemName":"Apple",
+			"EntityName":"None",
+			"Amount":8,
+			"HasDependency":false,
+			"DependencyName":"NaN"
+		},
+		{
+			"Title": "Talk To Grandma",
+			"Finished": false,
+			"Type":1,
+			"ItemName":"NaN",
+			"EntityName":"Granny June",
+			"Amount":0,
+			"HasDependency":true,
+			"DependencyName":"Collect 4 Apples around the map"
+		}
+		
+	],
+	"Finished": false
+}

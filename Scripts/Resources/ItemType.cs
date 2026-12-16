@@ -1,19 +1,12 @@
 using Godot;
 using System;
 
-[GlobalClass]
-public partial class ItemType : Resource
+
+public enum ItemType
 {
-    [Export]
-    public string ItemName { get; set; }
+    Consumable,
+    Quest,
+    Weapon, // maybe in the future
+};
 
-    [Export]
-    public string ItemDescription { get; set; }
 
-    [Export]
-    public int MaxStackSize { get; set; } = 10;
-
-    public ItemType()
-    {
-    }
-}

@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3 uid="uid://c6ng0upqylxab"]
+
+[ext_resource type="Texture2D" uid="uid://b8p51t2dikmst" path="res://Assets/UI/UI-Sheet.png" id="1_ayxjl"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iett8"]
+texture = ExtResource("1_ayxjl")
+region_rect = Rect2(128, 64, 32, 32)
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxTexture_iett8")

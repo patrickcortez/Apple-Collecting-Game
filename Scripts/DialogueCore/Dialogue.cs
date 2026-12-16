@@ -12,7 +12,13 @@ namespace RandomForestGame.Scripts.DialogueCore
 
         public string Name { get; set; }
 
+        public string Color { get; set; }
         public DialogueNode[] Dialogues { get; set; }
+
+        public bool hasNextNode { get; set; } = false;
+
+        public string NextNode { get; set; } = "NaN";
+
 
     }
 }

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b2xrsglbg03pu" path="res://Scripts/AppleBehavior.cs" id="1_n78qv"]
 [ext_resource type="Texture2D" uid="uid://b1ll0wmuwmdm1" path="res://Assets/Apple-Animated.png" id="2_jdvbf"]
+[ext_resource type="Resource" uid="uid://dxhf7namj1joi" path="res://Assets/Items/Apple.tres" id="2_vjq55"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vjq55"]
 atlas = ExtResource("2_jdvbf")
@@ -54,6 +55,7 @@ size = Vector2(6, 6)
 [node name="Area" type="Area2D" parent="." unique_id=850730797 groups=["Apples"]]
 collision_layer = 2
 script = ExtResource("1_n78qv")
+InnerItem = ExtResource("2_vjq55")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="Area" unique_id=769527240]
 texture_filter = 1

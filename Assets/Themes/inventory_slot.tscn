@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cdpfqwwws8f0m"]
+
+[ext_resource type="Script" uid="uid://ddmyfvpirtucs" path="res://Scripts/InventorySlot.cs" id="1_4w6xo"]
+[ext_resource type="Theme" uid="uid://c6ng0upqylxab" path="res://Assets/Themes/ItemFrame.tres" id="2_q82sw"]
+[ext_resource type="Theme" uid="uid://bfr1u5rk1kklh" path="res://Assets/Themes/LabelTheme.tres" id="3_q82sw"]
+
+[node name="InventorySlot" type="Control" unique_id=2107251934 node_paths=PackedStringArray("Frame", "Counter")]
+custom_minimum_size = Vector2(169.5, 160.7)
+layout_mode = 3
+anchor_right = 0.148
+anchor_bottom = 0.24800001
+offset_top = -2.0
+offset_right = -0.4960022
+offset_bottom = 0.29599
+script = ExtResource("1_4w6xo")
+Frame = NodePath("ItemIcon")
+Counter = NodePath("AmountLabel")
+
+[node name="Frame" type="Panel" parent="." unique_id=1355439085]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.014
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.05000019
+offset_top = 3.2800007
+theme = ExtResource("2_q82sw")
+
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=874657795]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.027
+anchor_top = 0.036000002
+anchor_right = 0.96400005
+anchor_bottom = 0.92700005
+offset_left = 2.4099998
+offset_top = 2.1319995
+offset_right = 0.11999512
+offset_bottom = 6.898987
+
+[node name="AmountLabel" type="RichTextLabel" parent="." unique_id=359712156]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.041
+anchor_top = 0.72400004
+anchor_right = 0.27600002
+anchor_bottom = 0.96900004
+offset_left = 0.029999733
+offset_top = -0.012008667
+offset_right = 0.0799942
+offset_bottom = 0.052993774
+theme = ExtResource("3_q82sw")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+horizontal_alignment = 1
+vertical_alignment = 1
