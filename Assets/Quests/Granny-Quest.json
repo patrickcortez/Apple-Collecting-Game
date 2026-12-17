@@ -20,7 +20,7 @@
 			"EntityName":"Granny June",
 			"Amount":0,
 			"HasDependency":true,
-			"DependencyName":"Collect 4 Apples around the map"
+			"DependencyName":"Collect 8 Apples around the map"
 		}
 		
 	],

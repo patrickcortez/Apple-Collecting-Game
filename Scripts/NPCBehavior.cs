@@ -30,7 +30,7 @@ public partial class NPCBehavior : Node2D
     [Export(PropertyHint.File,"*.json")]
     public string QuestFile { get; set; }
 
-	private Dialogue NPCDialogue;
+	private Dialogue NPCDialogue = new();
 
 	[Signal]
 	public delegate void DialogueChangedEventHandler(string DialogueTitle);
@@ -44,38 +44,48 @@ public partial class NPCBehavior : Node2D
 
     public override void _Ready()
 	{
-		// Setup dialogue
-		using (FileAccess file = FileAccess.Open(Filepath, FileAccess.ModeFlags.Read))
+		try
 		{
-			NPCDialogue = DialogueMaster.DeserializeDialogue(file.GetAsText());
-		}
-			
+			// Setup dialogue
+			using (FileAccess file = FileAccess.Open(Filepath, FileAccess.ModeFlags.Read))
+			{
+				NPCDialogue = DialogueMaster.DeserializeDialogue(file.GetAsText());
+			}
 
-        MyArea.MouseEntered += () =>
-		{
-			Input.SetDefaultCursorShape(Input.CursorShape.PointingHand);
-		};
 
-        MyArea.InputEvent += (node, inputEvent, _) => {
+			MyArea.MouseEntered += () =>
+			{
+				Input.SetDefaultCursorShape(Input.CursorShape.PointingHand);
+			};
 
-			if (inputEvent.IsActionPressed("MouseClick")){
-				try
+			MyArea.InputEvent += (node, inputEvent, _) =>
+			{
+
+				if (inputEvent.IsActionPressed("MouseClick"))
 				{
-					EmitSignal(SignalName.DialogueStart, NPCDialogue);
-					GD.Print(NPCDialogue.Name,": Dialogue event triggered, sent: dialogue with ",NPCDialogue.Dialogues.Length," nodes and a QuestFile: ",QuestFile);
-				}catch(Exception ex)
-				{
-					GD.PrintErr(ex);
+					try
+					{
+						EmitSignal(SignalName.DialogueStart, NPCDialogue,QuestFile);
+						GD.Print(NPCDialogue.Name, ": Dialogue event triggered, sent: dialogue with ", NPCDialogue.Dialogues.Length, " nodes and a QuestFile: ", QuestFile);
+					}
+					catch (Exception ex)
+					{
+						GD.PrintErr(ex);
+					}
 				}
-            }
-		
-		};
 
-		MyArea.MouseExited += () => {
+			};
 
-			Input.SetDefaultCursorShape(Input.CursorShape.Arrow);
-		
-		};
+			MyArea.MouseExited += () =>
+			{
+
+				Input.SetDefaultCursorShape(Input.CursorShape.Arrow);
+
+			};
+		}catch(Exception ex)
+		{
+			GD.PrintErr(ex);
+		}
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -39,6 +39,7 @@ gamemaster = NodePath("../..")
 
 [node name="Gnome" parent="World" unique_id=999385928 groups=["Npcs"] instance=ExtResource("8_lyfpq")]
 position = Vector2(-481, 174)
+DisplayedName = "Gnome"
 
 [node name="Mouse" parent="World" unique_id=2080768119 instance=ExtResource("13_y8kx0")]
 position = Vector2(-479, 174)
@@ -46,6 +47,7 @@ position = Vector2(-479, 174)
 [node name="Gina" parent="World" unique_id=541109333 groups=["Npcs"] instance=ExtResource("7_h6ty2")]
 z_index = 1
 position = Vector2(-376, 12)
+DisplayedName = "Gina"
 Filepath = "res://Assets/Dialogues/Gina-Dialogue.json"
 
 [node name="Grandma" parent="World" unique_id=634686514 groups=["Npcs"] instance=ExtResource("8_2jc44")]
