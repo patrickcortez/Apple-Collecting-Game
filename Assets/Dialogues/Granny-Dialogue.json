@@ -1,5 +1,6 @@
 {
 	"Name":"Granny June",
+	"Title":"Apple-Initiation",
 	"Dialogues":[
 		
 			{
@@ -30,7 +31,5 @@
 	],
 	"Color":"pale_violet_red",
 	"hasNextNode":true,
-	"NextNode":"res://Assets/Dialogues/Granny-QuestRecieved.json"
-		
-	
+	"NextNode":"Apple-Finished"
 }

@@ -27,7 +27,7 @@ public partial class Player : CharacterBody2D
 	private bool shouldMove = true;
 
 	[Signal]
-	public delegate void DialogueRecievedEventHandler(string QuestPath);
+	public delegate void DialogueRecievedEventHandler(string QuestPaths);
 
 	[Export]
 	public HBoxContainer myHbox;
@@ -38,7 +38,7 @@ public partial class Player : CharacterBody2D
 	[Export]
 	public QuestBox QuestMaster { get; set; }
 
-	private List<string> CompletedQuests;
+	public List<string> CompletedQuests { get; set; }
 
 
 	private Quest CurrentQuest = null;
@@ -52,7 +52,9 @@ public partial class Player : CharacterBody2D
 
 	private bool DialogueExit = true;
 
-	public override void _Ready()
+    public List<string> CompletedTasks = new();
+
+    public override void _Ready()
 	{
 		// get all apples in the scene tree
 		Score = 0;
@@ -91,7 +93,7 @@ public partial class Player : CharacterBody2D
 						{
 							if (dialogue.Dialogues.Length is 0) GD.Print("There are no dialogue nodes");
 
-							GD.Print(DisplayedName,": Dialogue Recieved, with ", dialogue.Dialogues.Length, " nodes, Quest Recieved: ",quest);
+							GD.Print(DisplayedName,": Dialogue Recieved, with ", dialogue.Dialogues.Length, " nodes, Quest Recieved: ", quest[0]);
 
 							window.Visible = true;
 							window.SetDialogue(dialogue);
@@ -107,7 +109,7 @@ public partial class Player : CharacterBody2D
 								{
 									if (dialogue.hasNextNode)
 									{
-										behave.Filepath = dialogue.NextNode;
+										behave.UpdateDialogue(dialogue.NextNode);
 									}
 								}
 							
@@ -117,13 +119,12 @@ public partial class Player : CharacterBody2D
 
 							window.DialogueButtonPressed += (buttonName,characterName) => {
 
-								
-
 							
 							};
 
 							window.QuestRecieved += (New) =>
 							{
+								CompletedTasks.Clear();
 								CurrentQuest = New;
 								UpdateQuestBox();
                                 CurrentTasksDone = 0;
@@ -131,7 +132,7 @@ public partial class Player : CharacterBody2D
                             };
 
 							shouldMove = false;
-							EmitSignal(SignalName.DialogueRecieved,quest);
+							EmitSignal(SignalName.DialogueRecieved, quest[behave.QPTR]);
 
 						}catch(Exception ex)
 						{
@@ -344,6 +345,7 @@ public partial class Player : CharacterBody2D
             {
                 CurrentTasksDone++;
                 GD.Print("Amount Reached! Checking off task, Current Tasks Done: ",CurrentTasksDone);
+				CompletedTasks.Add(item.Title);
                 item.Finished = true;
                 QuestMaster.CheckOffTask(item.Title);
 				//CurrentQuest.Tasks[CurrentQuest.Tasks.ToList().IndexOf(item)] = item;
@@ -398,7 +400,8 @@ public partial class Player : CharacterBody2D
 
 				item.Finished = true ;
 				CurrentTasksDone++;
-				QuestMaster.CheckOffTask(item.Title);
+                CompletedTasks.Add(item.Title);
+                QuestMaster.CheckOffTask(item.Title);
                 //CurrentQuest.Tasks[CurrentQuest.Tasks.ToList().IndexOf(item)] = item;
             }
 			else
@@ -449,6 +452,7 @@ public partial class Player : CharacterBody2D
                     EmitSignal(SignalName.QuestFinished, CurrentQuest.Name);
                     CompletedQuests.Add(CurrentQuest.Name);
                     CurrentQuest = null;
+					UpdateQuestPointer(CurrentNPC);
                     QuestMaster.Clear();
 				}
 
@@ -459,6 +463,22 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
+	private void UpdateQuestPointer(string npcName)
+	{
+		foreach(var npc in npcs)
+		{
+			if(npc is Node2D Nodepc)
+			{
+				if(Nodepc is NPCBehavior behavioral)
+				{
+					if(behavioral.DisplayedName == npcName)
+					{
+						behavioral.QPTR++;
+					}
+				}
+			}
+		}
+	}
 
 	public override void _Process(double delta)
 	{

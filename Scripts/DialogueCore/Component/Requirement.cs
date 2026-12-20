@@ -6,11 +6,17 @@ using System.Threading.Tasks;
 
 namespace RandomForestGame.Scripts.DialogueCore.Component
 {
-    public readonly struct Requirement(bool req,string title)
+    public enum RequirementType
     {
-        public readonly bool Required=req;
+        Quest=0,
+        Task=1
+    }
+    public struct Requirement
+    {
+        public  bool Required { get; set; }
 
-        public readonly string Title=title;
+        public string Title { get; set; }
+        public RequirementType Type { get; set; }
 
     }
 }

@@ -37,7 +37,6 @@ public partial class DialogueWindow : Control
 	public void SetDialogue(Dialogue temp)
 	{
 		dialogue = temp;
-		
 	}
 
 	public override void _Ready()
@@ -105,10 +104,13 @@ public partial class DialogueWindow : Control
 
 	private string CurrentCharacter ="";
 
-	private void SetupDialogue(string quest="",string dialoguename="Start")
+	private void SetupDialogue(string quest,string dialoguename="Start")
 	{
 		try
 		{
+
+			GD.Print("Setting up dialogue ",dialogue.Title);
+
 			myName.RemoveThemeColorOverride("font_color");
 			PopChildrenHbox();
 			myRTL.Clear();
@@ -123,7 +125,6 @@ public partial class DialogueWindow : Control
 			}
 
 			StringBuilder builder = new();
-			Node tmp = new();
 			
 
 			foreach (var item in starting.Lines)
@@ -143,6 +144,7 @@ public partial class DialogueWindow : Control
 
 			if (starting.Responses.Length is 0) GD.PrintErr("There are 0 responses in this dialogue node");
 
+			GD.Print("Adding ",starting.Responses.Length," Responses");
 			AddResponses(starting.Responses,quest);
 
 
@@ -154,61 +156,84 @@ public partial class DialogueWindow : Control
 
 	private void AddResponses(IEnumerable<string> Responses,string quest="")
 	{
-        List<Button> Buttons = new();
-        foreach (var item in Responses)
-        {
-            if (item == "")
-            {
-                continue;
-            }
+		try
+		{
+			List<Button> Buttons = new();
+			foreach (var item in Responses)
+			{
+				if (item == "")
+				{
+					continue;
+				}
 
-		
+				GD.Print("Response ", item, " adding to ",Name);
+				//bool shouldAdd = true;
 
-            Button myButton = new()
-            {
-                Name = item,
-                Text = item,
-                Theme = myButtonTheme
-            };
+				Button myButton = new()
+				{
+					Name = item,
+					Text = item,
+					Theme = myButtonTheme
+				};
 
-            if (LeavingWords.Contains(item, StringComparer.OrdinalIgnoreCase))
-            {
-                myButton.Pressed += () =>
-                {
-                    EmitSignal(SignalName.DialogueExit);
-                };
+				if (LeavingWords.Contains(item, StringComparer.OrdinalIgnoreCase))
+				{
+					GD.Print("Response", item, " is an exit node");
+					myButton.Pressed += () =>
+					{
+						EmitSignal(SignalName.DialogueExit);
+					};
 
-            }
-            else
-            {
-                myButton.Pressed += () =>
-                {
-                    DialogueNode target = dialogue.Dialogues.FirstOrDefault(elem => elem.Name == item);
+				}
+				else
+				{
+					GD.Print("Response ", item, " is a dialogue node");
+					DialogueNode ztarget = dialogue.Dialogues.FirstOrDefault(elem => elem.Name == item);
+					GD.Print("With ", (ztarget.Dependency.Required) ? " a dependency" : "with no dependency");
 
-                    if (target.GiveQuest)
-                    {
-                        Quest New = QuestMaster.GetQuest(quest);
-                        EmitSignal(SignalName.QuestRecieved, New);
+                    
+                    if (ztarget.Dependency.Required)
+					{
+                        GD.Print("Node ", ztarget.Name, " dep status: ", ztarget.Dependency.Required);
+						if (ztarget.Dependency.Type is RandomForestGame.Scripts.DialogueCore.Component.RequirementType.Task) if (!player.CompletedTasks.Contains(ztarget.Dependency.Title)) continue;
+						else if(ztarget.Dependency.Type is RandomForestGame.Scripts.DialogueCore.Component.RequirementType.Quest) if (!player.CompletedQuests.Contains(ztarget.Dependency.Title)) continue;
+
                     }
 
-                    myRTL.Clear();
-                    myRTL.AppendText(FlattenContainer(target.Lines));
+					myButton.Pressed += () =>
+					{
+						DialogueNode target = dialogue.Dialogues.FirstOrDefault(elem => elem.Name == item);
 
-					EmitSignal(SignalName.DialogueButtonPressed, item, CurrentCharacter);
+						if (target.GiveQuest)
+						{
+							Quest New = QuestMaster.GetQuest(quest);
+							EmitSignal(SignalName.QuestRecieved, New);
+						}
 
-                    if (!ResponsesEmpty(target.Responses))
-                    {
-                        PopChildren(Buttons);
-						AddResponses(target.Responses);
-                    }
+						myRTL.Clear();
+						myRTL.AppendText(FlattenContainer(target.Lines));
 
-                };
-            }
 
-            myHbox.AddChild(myButton);
-            Buttons.Add(myButton);
 
-        }
+						EmitSignal(SignalName.DialogueButtonPressed, item, CurrentCharacter);
+
+						if (!ResponsesEmpty(target.Responses))
+						{
+							PopChildren(Buttons);
+							AddResponses(target.Responses);
+						}
+
+					};
+				}
+
+				myHbox.AddChild(myButton);
+				Buttons.Add(myButton);
+
+			}
+		}catch(Exception ex)
+		{
+			GD.PrintErr("Something went wrong while adding responses: ",ex);
+		}
     }
 
 	private void PopChildren(List<Button> buttons)

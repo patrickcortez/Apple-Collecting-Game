@@ -40,6 +40,7 @@ gamemaster = NodePath("../..")
 [node name="Gnome" parent="World" unique_id=999385928 groups=["Npcs"] instance=ExtResource("8_lyfpq")]
 position = Vector2(-481, 174)
 DisplayedName = "Gnome"
+DialoguePaths = PackedStringArray("res://Assets/Dialogues/Gnome-Dialogue.json")
 
 [node name="Mouse" parent="World" unique_id=2080768119 instance=ExtResource("13_y8kx0")]
 position = Vector2(-479, 174)
@@ -48,13 +49,14 @@ position = Vector2(-479, 174)
 z_index = 1
 position = Vector2(-376, 12)
 DisplayedName = "Gina"
-Filepath = "res://Assets/Dialogues/Gina-Dialogue.json"
+DialoguePaths = PackedStringArray("res://Assets/Dialogues/Gina-Dialogue.json")
 
 [node name="Grandma" parent="World" unique_id=634686514 groups=["Npcs"] instance=ExtResource("8_2jc44")]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(186, 95)
-Filepath = "res://Assets/Dialogues/Granny-Dialogue.json"
+DialoguePaths = PackedStringArray("res://Assets/Dialogues/Granny-Dialogue.json", "res://Assets/Dialogues/Granny-QuestRecieved.json")
+QuestFiles = PackedStringArray("res://Assets/Quests/Granny-Quest.json")
 
 [node name="Apple" parent="." unique_id=419878718 instance=ExtResource("3_mpd4l")]
 position = Vector2(246, 52)

@@ -1,5 +1,6 @@
 {
 	"Name":"Granny June",
+	"Title":"Apple-Finished",	
 	"Dialogues":[
 		
 			{
@@ -21,13 +22,14 @@
 				"Responses": ["Leave"],
 				"Dependency": {
 					"Required":true,
-					"Requirement":"Collect 8 Apples around the map"
+					"Title":"Collect 8 Apples around the map",
+					"Type":1 
 				}
 			},
 			{
 				"Name": "Not yet Grandma",
 				"Lines":[
-					"You better hurry, those apples wont pick them selves"
+					"You better hurry, those apples won't pick themselves"
 				],
 				"Responses":["Leave"]
 			}

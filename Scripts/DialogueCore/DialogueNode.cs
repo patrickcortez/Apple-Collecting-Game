@@ -19,10 +19,10 @@ namespace RandomForestGame.Scripts.DialogueCore
         public bool GiveQuest { get; set; } = false;
 
         // if dialogue node has a requirement before being visible
-        public Requirement Dependency { get; } = default(Requirement); // Requirement{ Required (boolean),Title }
+        public Requirement Dependency { get; set; }  // Requirement{ Required (boolean),Title }
 
         // if dialogue node triggers a change in overall dialogue
-        public DialogueChange ChangeNode { get; } = default(DialogueChange); // For changing NPC dialogues based on response or Quest Finished
+        public DialogueChange ChangeNode { get; } = default(DialogueChange); // Dialogue changes are quest driven for now. This is yet to change
 
     }
 }
