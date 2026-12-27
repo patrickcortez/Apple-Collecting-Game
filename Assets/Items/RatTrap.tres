@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bhdmnt73m0g6w"]
+
+[ext_resource type="Texture2D" uid="uid://lxi5offg3bb3" path="res://Assets/Rat-Trap-Icon.png" id="1_s81tg"]
+[ext_resource type="Script" uid="uid://7hjaqnehx7ap" path="res://Scripts/Resources/Item.cs" id="1_vrenq"]
+
+[resource]
+script = ExtResource("1_vrenq")
+Name = "Rat Trap"
+MaxSize = 1
+Icon = ExtResource("1_s81tg")
+metadata/_custom_type_script = "uid://7hjaqnehx7ap"

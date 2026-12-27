@@ -19,8 +19,6 @@ public partial class Mouse : Path2D
         float currentOffset = Curve.GetClosestOffset(localPosition);
 
         Vector2 NextPoint = Curve.SampleBaked(currentOffset + 5.0f);
-
-
         Vector2 Direction = localPosition.DirectionTo(NextPoint);
 
         return Direction;
@@ -52,6 +50,8 @@ public partial class Mouse : Path2D
     [Export]
     public float speed { get; set; } = 0.1f;
 
+    private bool isAlive = true;
+
     // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
 	{
@@ -59,26 +59,30 @@ public partial class Mouse : Path2D
 
         Vector2 Direction = GetDirection();
 
-        if (Math.Abs(Direction.X) >= Math.Abs(Direction.Y))
+        if (isAlive)
         {
-            if (Direction.X > 0)
+
+            if (Math.Abs(Direction.X) >= Math.Abs(Direction.Y))
             {
-                MySprite.Texture = GD.Load<Texture2D>("res://Assets/Mouse-Right.png");
+                if (Direction.X > 0)
+                {
+                    MySprite.Texture = GD.Load<Texture2D>("res://Assets/Mouse-Right.png");
+                }
+                else if (Direction.X < 0)
+                {
+                    MySprite.Texture = GD.Load<Texture2D>("res://Assets/Mouse-Left.png");
+                }
             }
-            else if (Direction.X < 0)
+            else
             {
-                MySprite.Texture = GD.Load<Texture2D>("res://Assets/Mouse-Left.png");
-            }
-        }
-        else
-        {
-            if (Direction.Y > 0)
-            {
-                MySprite.Texture = GD.Load<Texture2D>("res://Assets/Mouse-Forward.png");
-            }
-            else if (Direction.Y < 0)
-            {
-                MySprite.Texture = GD.Load<Texture2D>("res://Assets/Mouse-Backward.png");
+                if (Direction.Y > 0)
+                {
+                    MySprite.Texture = GD.Load<Texture2D>("res://Assets/Mouse-Forward.png");
+                }
+                else if (Direction.Y < 0)
+                {
+                    MySprite.Texture = GD.Load<Texture2D>("res://Assets/Mouse-Backward.png");
+                }
             }
         }
 

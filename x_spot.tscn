@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bxkb4ak4jrfw5"]
+
+[ext_resource type="Script" uid="uid://b5hkrspla765j" path="res://Scripts/PlacementBehavior.cs" id="1_rlkoy"]
+[ext_resource type="Texture2D" uid="uid://32uglhca71of" path="res://Assets/Spot.png" id="1_u13gi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rlkoy"]
+
+[node name="XSpot" type="Node2D" unique_id=363555013]
+script = ExtResource("1_rlkoy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2084069651]
+position = Vector2(3.874302e-07, 4.7683716e-07)
+scale = Vector2(0.62500006, 0.625)
+texture = ExtResource("1_u13gi")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2057497765]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1457152729]
+shape = SubResource("RectangleShape2D_rlkoy")

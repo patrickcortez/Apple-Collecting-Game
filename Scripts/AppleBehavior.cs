@@ -1,4 +1,5 @@
 using Godot;
+using RandomForestGame.Scripts;
 using RandomForestGame.Scripts.Resources;
 using System;
 using System.Security.Cryptography.X509Certificates;
@@ -27,6 +28,9 @@ public partial class AppleBehavior : Area2D
 	[Export]
 
 	public Item InnerItem { get; set; }
+
+	public EntityType EType { get; } = EntityType.Item;
+
 
 	public override void _Ready()
 	{

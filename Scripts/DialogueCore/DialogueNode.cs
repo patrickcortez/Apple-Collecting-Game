@@ -1,5 +1,6 @@
 using Godot;
 using RandomForestGame.Scripts.DialogueCore.Component;
+using RandomForestGame.Scripts.QuestCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace RandomForestGame.Scripts.DialogueCore
 {
-    // For each dialogue
+    // For each dialogue nods/branch
     public class DialogueNode
     {
         public string Name { get; set; }
@@ -21,8 +22,7 @@ namespace RandomForestGame.Scripts.DialogueCore
         // if dialogue node has a requirement before being visible
         public Requirement Dependency { get; set; }  // Requirement{ Required (boolean),Title }
 
-        // if dialogue node triggers a change in overall dialogue
-        public DialogueChange ChangeNode { get; } = default(DialogueChange); // Dialogue changes are quest driven for now. This is yet to change
+        public DispositionEvent Event { get; set; } // character Disposition change, via dialogues
 
     }
 }

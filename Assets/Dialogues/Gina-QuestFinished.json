@@ -1,0 +1,22 @@
+{
+	"Name":"Gina",
+	"Dialogues":[
+		{
+			"Name": "Start",
+			"Lines": [
+				"Oh hey Seymore.",
+				"What up?"
+			],
+			"Responses": ["Just doing some errands", "Leave"]
+		},
+		{
+			"Name":"Just doing some errands",
+			"Lines":[
+				"Cool, lets hang out sometime yeah?",
+				"*[color=magenta]Gina[/color] pets her [color=green]rat[/color]*"
+			],
+			"Responses":["Leave"]
+		}
+	],
+	"Color":"magenta"
+}

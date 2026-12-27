@@ -32,6 +32,7 @@ enabled=PackedStringArray("res://addons/export_tooltips/plugin.cfg")
 [global_group]
 
 Apples="Apples the Player needs to Collect"
+Item="Items that the player can collect"
 
 [input]
 

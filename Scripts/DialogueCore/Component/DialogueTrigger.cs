@@ -11,6 +11,8 @@ namespace RandomForestGame.Scripts.DialogueCore.Component
         DialogueButton=1,
         QuestRecieved=2,
         QuestFinished=3,
+        TaskFinished=4,
+
         None=0
     }
 }

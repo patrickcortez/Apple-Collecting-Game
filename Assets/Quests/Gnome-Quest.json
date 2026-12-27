@@ -1,0 +1,27 @@
+{
+	"Name": "Gnome Season",
+	"Tasks":[
+			{
+			"Title": "Get a mouse trap or talk to Gina",
+			"Finished": false,
+			"Type":4,
+			"ItemName":"Rat Trap",
+			"EntityName":"Gina",
+			"Amount":1,
+			"HasDependency":false,
+			"DependencyName":"NaN",
+			"DualID":1
+			},
+			{
+			"Title": "Give mouse trap to Jerome",
+			"Finished": false,
+			"Type":1,
+			"ItemName":"NaN",
+			"EntityName":"Jerome the Gnome",
+			"Amount":1,
+			"HasDependency":true,
+			"DependencyName":"Get a mouse trap or talk to Gina"
+			}
+	],
+	"Finished":false
+}

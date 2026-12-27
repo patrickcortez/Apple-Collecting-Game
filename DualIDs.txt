@@ -1,0 +1,13 @@
+Dual IDs are as follow:
+	
+Type Combination:		Dual ID's:
+Item + NPC						01
+Item + Location					02
+Item + Enemy					03
+Item + Placement				05
+NPC + Location					12
+NPC + Enemy						13
+NPC + Placement					15
+Location + Enemy				23
+Location + Placement			25
+Enemy + Placement				35

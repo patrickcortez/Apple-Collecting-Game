@@ -10,16 +10,8 @@ namespace RandomForestGame.Scripts.DialogueCore.Component
     {
         public readonly DialogueTrigger Reason { get; } // 1: Dialogue button, 2: Q Recieve, 3 Q Finish
 
-        public readonly string QuestName { get; }
+        public readonly string TriggerName { get; }
 
-        public readonly string DialogueNodeName { get; }
-
-
-        public DialogueChange(DialogueTrigger reason,string Qname="",string Dname="")
-        {
-            Reason = reason;
-            QuestName = Qname;
-            DialogueNodeName = Dname;
-        }
+        public readonly string NextDialogue { get; }
     }
 }

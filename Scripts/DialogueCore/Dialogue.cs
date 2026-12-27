@@ -1,4 +1,5 @@
 using Godot;
+using RandomForestGame.Scripts.DialogueCore.Component;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,8 @@ namespace RandomForestGame.Scripts.DialogueCore
     public partial class Dialogue : Node
     {
 
+        // will add a Disp Requirement
+
         public string Name { get; set; }
         public string Title { get; set; }
 
@@ -18,7 +21,10 @@ namespace RandomForestGame.Scripts.DialogueCore
 
         public bool hasNextNode { get; set; } = false;
 
+        // Will change to an array, for branching paths
         public string NextNode { get; set; } = "NaN";
+
+        public DialogueChange Change { get; set; }
 
         public Dialogue Clone()
         {

@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://cktld8i3t21g6" path="res://Scripts/PauseController.cs" id="10_nmt1a"]
 [ext_resource type="PackedScene" uid="uid://b0lvspcxyfrsk" path="res://Components/pause_ui.tscn" id="11_8dhrd"]
 [ext_resource type="PackedScene" uid="uid://dqql8xni8d13c" path="res://mouse.tscn" id="13_y8kx0"]
+[ext_resource type="PackedScene" uid="uid://bxl2u66ginmli" path="res://item.tscn" id="16_xdik1"]
+[ext_resource type="Resource" uid="uid://bhdmnt73m0g6w" path="res://Assets/Items/RatTrap.tres" id="17_k5q3u"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ojnr2"]
 font = ExtResource("7_f0dha")
@@ -24,9 +26,10 @@ font_color = Color(0, 0, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_emoma"]
 font = ExtResource("7_f0dha")
 
-[node name="Game" type="Node2D" unique_id=417208317]
+[node name="Game" type="Node2D" unique_id=417208317 node_paths=PackedStringArray("Npcs")]
 script = ExtResource("1_d8g6k")
 VictoryScreen = ExtResource("2_66mre")
+Npcs = [NodePath("World/Gnome"), NodePath("World/Gina"), NodePath("World/Grandma")]
 
 [node name="World" parent="." unique_id=1192744396 node_paths=PackedStringArray("debug") instance=ExtResource("1_8lesu")]
 debug = NodePath("../Shell")
@@ -39,8 +42,9 @@ gamemaster = NodePath("../..")
 
 [node name="Gnome" parent="World" unique_id=999385928 groups=["Npcs"] instance=ExtResource("8_lyfpq")]
 position = Vector2(-481, 174)
-DisplayedName = "Gnome"
+DisplayedName = "Jerome the Gnome"
 DialoguePaths = PackedStringArray("res://Assets/Dialogues/Gnome-Dialogue.json")
+QuestFiles = PackedStringArray("res://Assets/Quests/Gnome-Quest.json")
 
 [node name="Mouse" parent="World" unique_id=2080768119 instance=ExtResource("13_y8kx0")]
 position = Vector2(-479, 174)
@@ -155,3 +159,7 @@ offset_bottom = 91.0
 text = "[DeepForest Location]
 Coming Soon!"
 label_settings = SubResource("LabelSettings_emoma")
+
+[node name="MouseTrap" parent="." unique_id=65711279 instance=ExtResource("16_xdik1")]
+position = Vector2(-81, -533)
+InnerItem = ExtResource("17_k5q3u")

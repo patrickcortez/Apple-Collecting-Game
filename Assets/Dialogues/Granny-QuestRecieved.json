@@ -23,7 +23,7 @@
 				"Dependency": {
 					"Required":true,
 					"Title":"Collect 8 Apples around the map",
-					"Type":1 
+					"Type":1
 				}
 			},
 			{

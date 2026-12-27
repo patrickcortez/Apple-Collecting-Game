@@ -41,7 +41,7 @@ public partial class Player : CharacterBody2D
 	public List<string> CompletedQuests { get; set; }
 
 
-	private Quest CurrentQuest = null;
+	public Quest CurrentQuest = null;
 
 	public void UpdateQuest(Quest New)
 	{
@@ -53,6 +53,8 @@ public partial class Player : CharacterBody2D
 	private bool DialogueExit = true;
 
     public List<string> CompletedTasks = new();
+
+	private List<Node> Items = new();
 
     public override void _Ready()
 	{
@@ -68,6 +70,9 @@ public partial class Player : CharacterBody2D
 		ShouldStop = false;
 		window.Visible = false;
         ListenToApples();
+
+        ListenToItems();
+
 
 		npcs = GetTree().GetNodesInGroup("Npcs").ToArray();
 
@@ -93,9 +98,35 @@ public partial class Player : CharacterBody2D
 						{
 							if (dialogue.Dialogues.Length is 0) GD.Print("There are no dialogue nodes");
 
-							GD.Print(DisplayedName,": Dialogue Recieved, with ", dialogue.Dialogues.Length, " nodes, Quest Recieved: ", quest[0]);
+							GD.Print(DisplayedName,": Dialogue Recieved, with ", dialogue.Dialogues.Length, " nodes, No. of Quests: ",(quest.Length>0)? quest.Length:0);
 
-							window.Visible = true;
+
+                            if (dialogue.Change.Reason is not 0) // Change dialogue
+                            {
+
+                                switch (dialogue.Change.Reason)
+                                {
+                                    case RandomForestGame.Scripts.DialogueCore.Component.DialogueTrigger.QuestFinished:
+
+										if (CompletedQuests.Contains(dialogue.Change.TriggerName))
+										{
+											behave.UpdateDialogue(dialogue.Change.NextDialogue);
+										}
+                                        break;
+                                    case RandomForestGame.Scripts.DialogueCore.Component.DialogueTrigger.QuestRecieved:
+										if(CurrentQuest.Name == dialogue.Change.TriggerName)
+										{
+                                            behave.UpdateDialogue(dialogue.Change.NextDialogue);
+                                        }
+										break;
+									default:
+										throw new NotImplementedException($"Trigger not yet implemented: {dialogue.Change.Reason}");
+								
+                                }
+
+                            }
+
+                            window.Visible = true;
 							window.SetDialogue(dialogue);
 							window.DialogueExit += () => {
 
@@ -132,7 +163,7 @@ public partial class Player : CharacterBody2D
                             };
 
 							shouldMove = false;
-							EmitSignal(SignalName.DialogueRecieved, quest[behave.QPTR]);
+							EmitSignal(SignalName.DialogueRecieved,(quest.Length > 0)? quest[behave.QPTR]:"");
 
 						}catch(Exception ex)
 						{
@@ -204,6 +235,37 @@ public partial class Player : CharacterBody2D
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 
+	private void ListenToItems()
+	{
+		try
+		{
+            Items = GetTree().GetNodesInGroup("Item").ToList();
+            GD.Print("Item amount in world: ", Items.Count);
+			foreach (Node node in Items)
+			{
+			
+				if (node is Node2D n2d)
+				{
+					GD.Print("Node is Node2D");
+					if (n2d is ItemBehavior item)
+					{
+                        GD.Print("Node2D is ItemBehavior");
+                        item.PlayerClicked += (given) =>
+						{
+							GD.Print("Recieved Item: ",given.Name);
+							UpdateSlot(given);
+
+						};
+					}
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			GD.PrintErr(ex);
+		}
+	}
+
 	private void UpdateSprite()
 	{
 		if(LastKnownDirection == Vector2.Zero)
@@ -236,12 +298,40 @@ public partial class Player : CharacterBody2D
         }
     }
 
+	private void UpdateSlot(Item item)
+	{
+
+			foreach (var Slot in Slots)
+			{
+				if (Slot.CurrentItem is null)
+				{
+					Slot.ChangeCurrentItem(item);
+					break;
+				}
+				else
+				{
+					if (Slot.CurrentItem.Name == item.Name)
+					{
+						Slot.UpdateCount(1);
+						break;
+					}
+					else
+					{
+						continue;
+					}
+				}
+			}
+    
+	}
+
 	private void UpdateScoreLabel()
 	{
         ThisLabel.Text = $"Score: {Score}";
     }
 
 	private bool ShouldStop;
+
+
 
 	private void ListenToApples()
 	{
@@ -269,26 +359,7 @@ public partial class Player : CharacterBody2D
 					Input.SetDefaultCursorShape(Input.CursorShape.Arrow);
 					ShouldStop = true;
 
-					foreach(var Slot in Slots)
-					{
-						if(Slot.CurrentItem is null)
-						{
-							Slot.ChangeCurrentItem(AppleR.InnerItem);
-							break;
-						}
-						else
-						{
-							if(Slot.CurrentItem.Name == AppleR.InnerItem.Name)
-							{
-								Slot.UpdateCount(1);
-								break;
-							}
-							else
-							{
-								continue;
-							}
-						}
-					}
+					UpdateSlot(AppleR.InnerItem);
 
 				};
 			}
@@ -417,6 +488,32 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
+	private bool isTargetInInventory(string target)
+	{
+		bool found = false;
+
+        foreach (InventorySlot slot in Slots)
+        {
+			if (slot.CurrentItem is null) continue;
+
+			if (slot.CurrentItem.Name == target) found = true;
+			else continue;
+        }
+		return found;
+    }
+
+	private void HandleDual(Task task)
+	{
+		if(task.DualID is 1)
+		{
+			if (isTargetInInventory(task.ItemName) || CurrentNPC == task.EntityName){ 
+				task.Finished = true;
+				CurrentTasksDone++;
+				QuestMaster.CheckOffTask(task.Title);
+			}
+		}
+	}
+
 	public void ListenForQuest()
 	{
 		try
@@ -436,6 +533,10 @@ public partial class Player : CharacterBody2D
 					else if (item.Type is TaskType.NPC)
 					{
 						HandleNpcQuest(item);
+					}
+					else if(item.Type is TaskType.Dual)
+					{
+						HandleDual(item);
 					}
 				}
 

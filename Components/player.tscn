@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://d1yi5oc1esq3o" path="res://Components/dialogue.tscn" id="8_jorlj"]
 [ext_resource type="PackedScene" uid="uid://cdpfqwwws8f0m" path="res://Assets/Themes/inventory_slot.tscn" id="9_3p78x"]
 [ext_resource type="PackedScene" uid="uid://c8kc002j6fv7y" path="res://Components/quest_box.tscn" id="11_osqvv"]
-[ext_resource type="Theme" uid="uid://f1tfexo2gvwv" path="res://Assets/Themes/CheckBox.tres" id="12_tujrf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ojnr2"]
 size = Vector2(18, 24)
@@ -334,4 +333,3 @@ offset_left = 0.015930176
 offset_top = -0.3040161
 offset_right = 25.0
 offset_bottom = -22.192047
-CheckBoxTheme = ExtResource("12_tujrf")

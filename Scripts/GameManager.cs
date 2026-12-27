@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
+using System.Linq;
 using System.Text.RegularExpressions;
 
 public partial class GameManager : Node2D
@@ -25,11 +26,36 @@ public partial class GameManager : Node2D
 	private Label stoplabel;
 	public int PScore { get; set; }
 
+	[Export]
+	public NPCBehavior[] Npcs;
+
 	public void PlayBG()
 	{
 		Music.Stop();
 		Music.Stream = BG;
 		Music.Play();
+	}
+
+	private List<Node> Items;
+
+	private void ListenToItems()
+	{
+		foreach(Node node in Items)
+		{
+			if(node is Node2D n2d) {
+			
+				if(n2d is ItemBehavior item)
+				{
+					item.PlayerClicked += (tem) =>
+					{
+						GD.Print("Player Picked up: ",tem.Name);
+                        Music.Stream = GD.Load<AudioStream>("res://Assets/Music/pickup.mp3");
+                        Music.Play();
+                    };
+				}
+			
+			}
+		}
 	}
 
 
@@ -39,8 +65,10 @@ public partial class GameManager : Node2D
 		Music = GetNode<AudioStreamPlayer>("SFXPlayer");
 		stopwatch = GetNode<StopWatch>("StopWatch");
 		stoplabel = GetNode<Label>("CanvasLayer/lbl_clock");
+		Items = GetTree().GetNodesInGroup("Item").ToList();
 		PScore = 0;
 
+		ListenToItems();
 
         if (Apples is 0)
 		{
@@ -76,11 +104,19 @@ public partial class GameManager : Node2D
 				{
 					GetTree().ChangeSceneToPacked(VictoryScreen);
 					EmitSignal(SignalName.GameWin);
+				}else if(title is "Gnome Season")
+				{
+
 				}
 			};
 		};
 		
 
+	}
+
+	private void SetupPostGnome()
+	{
+		
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

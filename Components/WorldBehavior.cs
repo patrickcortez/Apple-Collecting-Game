@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Transactions;
 
 public partial class WorldBehavior : Node2D
 {
@@ -24,11 +25,12 @@ public partial class WorldBehavior : Node2D
 		PickedUp = true;
 	}
 
+	private Vector2I CurrentPlacement = new(0, 0);
+
 	public override void _Ready()
 	{
 		Map = GetNode<TileMapLayer>("Indicator");
 		player = GetTree().GetFirstNodeInGroup("Player");
-
 
 		if(player is Node2D play)
 		{
@@ -37,6 +39,8 @@ public partial class WorldBehavior : Node2D
 				actual.PickedUpApple += AppleEvent;
 			}
 		}
+
+
 
 		PickedUp = false;
 	}

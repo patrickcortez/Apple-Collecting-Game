@@ -1,5 +1,6 @@
 {
 	"Name":"Jerome the Gnome",
+	"Title":"Gnome-Initialization",
 	"Dialogues":[
 			{
 			"Name": "Start",
@@ -7,7 +8,7 @@
 				"Help! Help me!",
 				"Anyone please!"
 			],
-			"Responses": ["What's wrong?", "Ignore"]
+			"Responses": ["What's wrong?","*Give Rat Trap*", "Ignore"]
 			},
 			{
 			"Name": "What's wrong?",
@@ -20,9 +21,25 @@
 			{
 				"Name":"I'll help",
 				"Lines":["Hurryyyy!"],
-				"Responses":["Leave"]
+				"Responses":["Leave"],
+				"GiveQuest":true
+			},
+			{
+				"_comment":"give rat trap node, brutal way to end things but necessary for branching =P",
+				"Name":"*Give Rat Trap*",
+				"Responses":["Finally! Thank you lad.",
+				"*Jerome drops the trap on the ground*"],
+				"Responses":["Leave"],
+				"Dependency": {
+				"Required":true,
+				"Title":"Gnome Season",
+				"Type": 0,
+				"onQuestComplete":false
+				}
 			}
 			
 	],
-	"Color":"khaki"
+	"Color":"khaki",
+	"hasNextNode":false,
+	"NextNode":"NaN"
 }

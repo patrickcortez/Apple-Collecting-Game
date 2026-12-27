@@ -11,7 +11,7 @@ namespace RandomForestGame.Scripts.Resources
     [GlobalClass]
     public partial class Item(string name,int max,ItemType type=ItemType.Consumable,Texture2D icon=null) : Resource
     {
-        [Export(PropertyHint.InputName)]
+        [Export]
         [ExportTooltip("Name of the [b]item[/b]")]
         public string Name { get; set; } = name;
 

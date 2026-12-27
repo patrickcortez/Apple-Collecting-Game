@@ -7,7 +7,7 @@
 				"Oh hey Seymore.",
 				"What are you doing?"
 			],
-			"Responses": ["Collecting Apples", "-Walk away-"]
+			"Responses": ["Collecting Apples","Can you stop your rat?", "-Walk away-"]
 		},
 		{
 			"Name": "Collecting Apples",
@@ -24,7 +24,44 @@
 			"Name": "What about you?",
 			"Lines":["I'm just watching my pet [color=lime_green]rat[/color] chase [color=khaki]Jerome[/color]","He's so afraid of rats"],
 			"Responses":["Goodbye"]
-		}
+		},
+		{
+			"_comment":"One of the ways the gnome quest ends",
+			"Name":"Can you stop your rat?",
+			"Lines":["hmmm...","Why would I?"],
+			"Responses":[
+				"Look at jerome, he's tired of running",
+				"Leave"
+				],
+			"Dependency": {
+				"Required":true,
+				"Title":"Gnome Season",
+				"Type": 0,
+				"onQuestComplete":false
+			},
+			
+		},
+		{
+			"Name":"Look at jerome, he's tired of running",
+			"Lines":[
+					"hmmm.. fine. He does look scared, hehe.",
+					"*[color=magenta]Gina[/color] Calls her pet [color=green]rat[/color]*"
+					],
+			"Responses":["Leave"],
+			"Event":{
+				"DTrigger":true,
+				"Type": 0,
+				"NpcName":"",
+				"DChange":20
+			}
+			
+		},
 	],
-	"Color":"magenta"
+	"Color":"magenta",
+	"Change":{
+		"Reason":3,
+		"TriggerName":"Gnome Season",
+		"NextDialogue": "res://Assets/Dialogues/Gina-QuestFinished.json"
+	},
+	"_comment":"Will add the last 2 dialogue nodes later..."
 }

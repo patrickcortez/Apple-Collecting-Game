@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bxl2u66ginmli"]
+
+[ext_resource type="Script" uid="uid://dg1f4dnmv306e" path="res://Scripts/ItemBehavior.cs" id="1_ttk8k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4x1ji"]
+
+[node name="Item" type="Node2D" unique_id=65711279 groups=["Item"]]
+script = ExtResource("1_ttk8k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1004443250]
+position = Vector2(4.7683716e-07, 0.37500018)
+scale = Vector2(0.625, 0.6484375)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2023321144]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=587479869]
+shape = SubResource("RectangleShape2D_4x1ji")

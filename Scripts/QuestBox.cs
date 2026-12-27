@@ -3,6 +3,7 @@ using RandomForestGame.Scripts.QuestCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 
 public partial class QuestBox : Control
 {
@@ -44,6 +45,10 @@ public partial class QuestBox : Control
 			};
 
 
+			CheckBox dup = CheckBoxes.FirstOrDefault(ck => ck.Text == Text,null);
+
+			if (dup is not null) return; // duplicate guardrail
+
 			myVbox.AddChild(tmp);
 
 			iter++;
@@ -61,7 +66,8 @@ public partial class QuestBox : Control
 			myVbox.RemoveChild(box);
 		}
 
-		CheckBoxes = new();
+		myLabel.Text = "None";
+		CheckBoxes.Clear();
 	}
 
 	public void ToggleTaskVisibility(string Title)

@@ -136,15 +136,28 @@ public partial class DialogueWindow : Control
 
 			if (starting.GiveQuest)
 			{
-				Quest New = QuestMaster.GetQuest(quest);
-				EmitSignal(SignalName.QuestRecieved, New);
-			}
+
+                if (player.CurrentQuest is not null)
+                {
+                    if (player.CurrentQuest.Name != quest && !player.CompletedQuests.Contains(quest))
+                    {
+                        GD.Print("Giving Quest: ", quest);
+                        Quest New = QuestMaster.GetQuest(quest);
+                        EmitSignal(SignalName.QuestRecieved, New);
+                    }
+                }else if(player.CurrentQuest is null)
+				{
+                    GD.Print("Giving Quest: ", quest);
+                    Quest New = QuestMaster.GetQuest(quest);
+                    EmitSignal(SignalName.QuestRecieved, New);
+                }
+            }
 
 
 
 			if (starting.Responses.Length is 0) GD.PrintErr("There are 0 responses in this dialogue node");
 
-			GD.Print("Adding ",starting.Responses.Length," Responses");
+			GD.Print("Adding ",starting.Responses.Length," Responses, with quest: ",quest);
 			AddResponses(starting.Responses,quest);
 
 
@@ -176,6 +189,8 @@ public partial class DialogueWindow : Control
 					Theme = myButtonTheme
 				};
 
+				
+
 				if (LeavingWords.Contains(item, StringComparer.OrdinalIgnoreCase))
 				{
 					GD.Print("Response", item, " is an exit node");
@@ -194,9 +209,44 @@ public partial class DialogueWindow : Control
                     
                     if (ztarget.Dependency.Required)
 					{
-                        GD.Print("Node ", ztarget.Name, " dep status: ", ztarget.Dependency.Required);
-						if (ztarget.Dependency.Type is RandomForestGame.Scripts.DialogueCore.Component.RequirementType.Task) if (!player.CompletedTasks.Contains(ztarget.Dependency.Title)) continue;
-						else if(ztarget.Dependency.Type is RandomForestGame.Scripts.DialogueCore.Component.RequirementType.Quest) if (!player.CompletedQuests.Contains(ztarget.Dependency.Title)) continue;
+                        GD.Print("Node ", ztarget.Name, " dep status: ", ztarget.Dependency.Required,"with a type: ",ztarget.Dependency.Type);
+						if (ztarget.Dependency.Type is RandomForestGame.Scripts.DialogueCore.Component.RequirementType.Task)
+						{
+                            GD.Print("Skipping dialogue node: ", item);
+                            if (!player.CompletedTasks.Contains(ztarget.Dependency.Title))
+							{
+								continue;
+							}
+						}
+						else if (ztarget.Dependency.Type is RandomForestGame.Scripts.DialogueCore.Component.RequirementType.Quest)
+						{
+                            if (ztarget.Dependency.onQuestComplete)
+                            {
+                                if (!player.CompletedTasks.Contains(ztarget.Dependency.Title))
+                                {
+                                    GD.Print("Skipping dialogue node: ", item);
+                                    continue;
+                                }
+                            }
+                            else
+                            {
+                                if (player.CurrentQuest is not null)
+                                {
+                                    if (player.CurrentQuest.Name != ztarget.Dependency.Title)
+                                    {
+                                        GD.Print("Skipping dialogue node: ", item);
+                                        continue;
+                                    }
+                                }
+                                else
+                                {
+                                    GD.Print("Skipping dialogue node: ", item);
+                                    continue;
+                                }
+                            }
+
+                        }
+
 
                     }
 
@@ -206,9 +256,24 @@ public partial class DialogueWindow : Control
 
 						if (target.GiveQuest)
 						{
-							Quest New = QuestMaster.GetQuest(quest);
-							EmitSignal(SignalName.QuestRecieved, New);
-						}
+
+							if(player.CurrentQuest is not null)
+							{
+								if (player.CurrentQuest.Name != quest)
+								{
+									GD.Print("Giving Quest: ", quest);
+									Quest New = QuestMaster.GetQuest(quest);
+									EmitSignal(SignalName.QuestRecieved, New);
+								}
+							}
+                            else if (player.CurrentQuest is null)
+                            {
+                                GD.Print("Giving Quest: ", quest);
+                                Quest New = QuestMaster.GetQuest(quest);
+                                EmitSignal(SignalName.QuestRecieved, New);
+                            }
+
+                        }
 
 						myRTL.Clear();
 						myRTL.AppendText(FlattenContainer(target.Lines));
@@ -220,11 +285,13 @@ public partial class DialogueWindow : Control
 						if (!ResponsesEmpty(target.Responses))
 						{
 							PopChildren(Buttons);
-							AddResponses(target.Responses);
+							AddResponses(target.Responses,quest);
 						}
 
 					};
 				}
+
+				if (Buttons.Contains(myButton)) continue;
 
 				myHbox.AddChild(myButton);
 				Buttons.Add(myButton);
